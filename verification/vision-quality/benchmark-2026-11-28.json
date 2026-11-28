@@ -1,0 +1,2346 @@
+{
+  "results": [
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:04:24.353Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15130,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "imageCapable": true,
+      "officialSource": "https://openrouter.ai/api/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:04:28.271Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider openrouter --model nvidia/nemotron-3.5-super-vl:free --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 404,
+      "latencyMs": 2662,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_MODEL_UNAVAILABLE",
+      "errorDetail": "{\"error\":{\"message\":\"No endpoints found matching your data policy (Zero data retention). Configure: https://openrouter.ai/settings/privacy\",\"code\":404,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial En",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "openrouter",
+      "model": "google/gemma-4-31b-it:free",
+      "imageCapable": true,
+      "officialSource": "https://openrouter.ai/api/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:04:29.802Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider openrouter --model google/gemma-4-31b-it:free --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 404,
+      "latencyMs": 624,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_MODEL_UNAVAILABLE",
+      "errorDetail": "{\"error\":{\"message\":\"No endpoints found matching your data policy (Zero data retention). Configure: https://openrouter.ai/settings/privacy\",\"code\":404,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial En",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "cohere",
+      "model": "command-a-plus-05-2026",
+      "imageCapable": true,
+      "officialSource": "https://docs.cohere.com/docs/command-a-plus",
+      "configured": true,
+      "timestamp": "2026-11-28T10:04:33.457Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2600,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bò nướng lá lốt"
+      ],
+      "providerConfidences": [
+        0.8
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Thịt bò",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Ớt tươi",
+            "role": "CONDIMENT"
+          },
+          {
+            "name": "Hành tím",
+            "role": "CONDIMENT"
+          },
+          {
+            "name": "Rau mùi",
+            "role": "VEGETABLE"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "imageCapable": true,
+      "officialSource": "https://ai.google.dev/gemini-api/docs/pricing",
+      "configured": true,
+      "timestamp": "2026-11-28T10:04:49.535Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider gemini --model gemini-3.8-flash --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15072,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "responseMimeType": "application/json",
+        "maxOutputTokens": 2048,
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:04:52.690Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 1939,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Thịt nướng"
+      ],
+      "providerConfidences": [
+        0.95
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Thịt nướng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Đậu phụ",
+            "role": "OTHER"
+          },
+          {
+            "name": "Đậu mầm",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Cà rốt",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Ớt",
+            "role": "TOPPING"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "cloudflare",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "imageCapable": true,
+      "officialSource": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/models/search",
+      "configured": true,
+      "timestamp": "2026-11-28T10:05:35.080Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider cloudflare --model @cf/google/gemma-4-26b-a4b-it --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15068,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-medium-2604",
+      "imageCapable": true,
+      "officialSource": "https://api.mistral.ai/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:05:37.359Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider mistral --model mistral-medium-2604 --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 402,
+      "latencyMs": 808,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_UPSTREAM_ERROR",
+      "errorDetail": "{\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "random_seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-2603",
+      "imageCapable": true,
+      "officialSource": "https://docs.mistral.ai/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:05:39.584Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider mistral --model mistral-small-2603 --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 402,
+      "latencyMs": 1006,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_UPSTREAM_ERROR",
+      "errorDetail": "{\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "random_seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "mistral",
+      "model": "ministral-14b-2512",
+      "imageCapable": true,
+      "officialSource": "https://docs.mistral.ai/studio/conversations/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:05:41.944Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider mistral --model ministral-14b-2512 --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 402,
+      "latencyMs": 1012,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_UPSTREAM_ERROR",
+      "errorDetail": "{\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "random_seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "huggingface",
+      "model": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "imageCapable": true,
+      "officialSource": "https://router.huggingface.co/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:05:44.686Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider huggingface --model Qwen/Qwen3-VL-235B-A22B-Instruct --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 402,
+      "latencyMs": 1167,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_UPSTREAM_ERROR",
+      "errorDetail": "{\"error\":\"Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits.\"}",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "vercel",
+      "model": "google/gemma-4-31b-it",
+      "imageCapable": true,
+      "officialSource": "https://ai-gateway.vercel.sh/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:05:48.306Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider vercel --model google/gemma-4-31b-it --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 403,
+      "latencyMs": 2236,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_AUTH_FAILED",
+      "errorDetail": "{\"error\":{\"message\":\"AI Gateway requires a valid credit card on file to service requests. Please visit https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card to add a card and unlo",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-31b-it",
+      "imageCapable": true,
+      "officialSource": "https://generativelanguage.googleapis.com/v1beta/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:06:04.396Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider gemini --model gemma-4-31b-it --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15071,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "responseMimeType": "application/json",
+        "maxOutputTokens": 2048,
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "glm",
+      "model": "glm-5.3-flash",
+      "imageCapable": true,
+      "officialSource": "https://api.z.ai/api/paas/v4/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:06:06.610Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider glm --model glm-5.3-flash --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 429,
+      "latencyMs": 946,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_RATE_LIMITED",
+      "errorDetail": "{\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "ollama_cloud",
+      "model": "gemma4:31b",
+      "imageCapable": true,
+      "officialSource": "https://ollama.com/api/tags",
+      "configured": true,
+      "timestamp": "2026-11-28T10:06:09.040Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider ollama_cloud --model gemma4:31b --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 402,
+      "latencyMs": 1324,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_UPSTREAM_ERROR",
+      "errorDetail": "{\"error\":{\"message\":\"Add usage credits or subscribe and save up to 66%: https://ollama.com/plans (ref: 97115b55-3635-4037-927a-a8a9a7134b22)\",\"type\":\"api_error\",\"param\":null,\"code\":null}}",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "airforce",
+      "model": "gemma-4-31b-it",
+      "imageCapable": true,
+      "officialSource": "https://api.airforce/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:06:12.982Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider airforce --model gemma-4-31b-it --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 402,
+      "latencyMs": 2657,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_UPSTREAM_ERROR",
+      "errorDetail": "{\"error\":{\"message\":\"Model 'gemma-4-31b-it' requires an active subscription or a positive Pay-As-You-Go balance. Subscribe or top up at https://api.airforce/dashboard, or pick a free model from https:",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "morph",
+      "model": "kimi-latest",
+      "imageCapable": true,
+      "officialSource": "https://api.morphllm.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:06:26.248Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider morph --model kimi-latest --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 12223,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún thịt nướng"
+      ],
+      "providerConfidences": [
+        0.96
+      ],
+      "requestOptions": {},
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt nướng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Giá đỗ",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Cà rốt",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Ớt tươi",
+            "role": "TOPPING"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:18.764Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2603,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún bò xào"
+      ],
+      "providerConfidences": [
+        0.82
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Bò xào",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Ớt tươi",
+            "role": "CONDIMENT"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:22.733Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2905,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún bò xào"
+      ],
+      "providerConfidences": [
+        0.82
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Bò xào",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Ớt đỏ",
+            "role": "CONDIMENT"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:30.855Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/saigon-bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 7024,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún chả",
+        "Bún chả"
+      ],
+      "providerConfidences": [
+        0.75,
+        0.7
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 830186031,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt nướng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước chấm",
+            "role": "CONDIMENT"
+          }
+        ],
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt nướng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước chấm",
+            "role": "CONDIMENT"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/saigon-bun-thit-nuong.jpg",
+      "fixtureSha256": "b17ba22f5aef7aa8952fc683a753334a6b83e5df3c31b2ad28c1cad79f28820a",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 830186031
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:35.817Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/rice.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 3808,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Cơm tấm sườn nướng trứng ốp la",
+        "Món chưa xác định"
+      ],
+      "providerConfidences": [
+        0.92,
+        null
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1106207721,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Cơm tấm",
+            "role": "STARCH"
+          },
+          {
+            "name": "Sườn nướng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Trứng ốp la",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau muống xào",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Dưa leo",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước chấm",
+            "role": "CONDIMENT"
+          }
+        ],
+        []
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/rice.jpg",
+      "fixtureSha256": "41ef63e90824f98eead4405ebc3236ab66402546b1ce671a10d7a596cf750e1c",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1106207721
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:41.355Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/pho-bo.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 4393,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 4,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Phở bò",
+        "Rau sống kèm",
+        "Rau xào",
+        "Nước đá chanh"
+      ],
+      "providerConfidences": [
+        0.9,
+        0.85,
+        0.75,
+        0.8
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1547488245,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bánh phở",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt bò",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Hành lá",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước canh",
+            "role": "BROTH"
+          }
+        ],
+        [
+          {
+            "name": "Họa mi",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Chanh",
+            "role": "CONDIMENT"
+          }
+        ],
+        [
+          {
+            "name": "Rau xào",
+            "role": "VEGETABLE"
+          }
+        ],
+        [
+          {
+            "name": "Nước đá chanh",
+            "role": "BEVERAGE"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/pho-bo.jpg",
+      "fixtureSha256": "5c3ccbf5905350650faa590cdf906e7ac7ddaa8c4cbfb128dc93ac6ca2a9898a",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1547488245
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:45.262Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/soup.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2641,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Canh thịt viên rau xanh",
+        "Món chưa xác định"
+      ],
+      "providerConfidences": [
+        0.82,
+        null
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1929919176,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Thịt viên",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau nấu canh",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước canh",
+            "role": "BROTH"
+          }
+        ],
+        [
+          {
+            "name": "Thịt nấu",
+            "role": "PROTEIN"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/soup.jpg",
+      "fixtureSha256": "73083ac879b5f8136265dcec21d768af060f6475c3ab505fa70dbb3d1c4979cd",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1929919176
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:50.041Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture verification/vision-quality/banh-mi.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 3413,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bánh mì",
+        "Món chưa xác định"
+      ],
+      "providerConfidences": [
+        0.9,
+        null
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 419888411,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bánh mì",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt xông khói",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước chấm",
+            "role": "CONDIMENT"
+          }
+        ],
+        []
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/banh-mi.jpg",
+      "fixtureSha256": "9906fd1b5c20fdd29e3e8945f0b4571550e1a8e88d2a80b9479bea18348acdc7",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 419888411
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "imageCapable": true,
+      "officialSource": "https://integrate.api.nvidia.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:53.415Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --fixture public/demo/images/meal.svg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2128,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Cơm trứng",
+        "Đũa"
+      ],
+      "providerConfidences": [
+        0.55,
+        0.95
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1134489725,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Cơm trắng",
+            "role": "STARCH"
+          },
+          {
+            "name": "Trứng chiên",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau luộc",
+            "role": "VEGETABLE"
+          }
+        ],
+        []
+      ],
+      "retryable": false,
+      "fixture": "public/demo/images/meal.svg",
+      "fixtureSha256": "439ef07defa3d831d3a5315c8a1cef3cea81114d59e87d2f54cf86706fbb7c07",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1134489725
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:56.578Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2013,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Thịt nướng"
+      ],
+      "providerConfidences": [
+        0.95
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Thịt nướng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Đậu phụ",
+            "role": "OTHER"
+          },
+          {
+            "name": "Đậu mầm",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Cà rốt",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Ớt",
+            "role": "TOPPING"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:11:59.955Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/saigon-bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2469,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún thịt nướng"
+      ],
+      "providerConfidences": [
+        0.95
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 830186031
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt nướng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Đậu phộng",
+            "role": "TOPPING"
+          },
+          {
+            "name": "Nước chấm",
+            "role": "CONDIMENT"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/saigon-bun-thit-nuong.jpg",
+      "fixtureSha256": "b17ba22f5aef7aa8952fc683a753334a6b83e5df3c31b2ad28c1cad79f28820a",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 830186031
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:04.477Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/rice.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 429,
+      "latencyMs": 3552,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_RATE_LIMITED",
+      "errorDetail": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01j28817mkeej8fyzrrpgfxw45` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6470,",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1106207721
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/rice.jpg",
+      "fixtureSha256": "41ef63e90824f98eead4405ebc3236ab66402546b1ce671a10d7a596cf750e1c",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1106207721
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:07.677Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/pho-bo.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 429,
+      "latencyMs": 2297,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_RATE_LIMITED",
+      "errorDetail": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01j28817mkeej8fyzrrpgfxw45` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6097,",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1547488245
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/pho-bo.jpg",
+      "fixtureSha256": "5c3ccbf5905350650faa590cdf906e7ac7ddaa8c4cbfb128dc93ac6ca2a9898a",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1547488245
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:09.428Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/soup.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 429,
+      "latencyMs": 638,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_RATE_LIMITED",
+      "errorDetail": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01j28817mkeej8fyzrrpgfxw45` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6732, Reques",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1929919176
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/soup.jpg",
+      "fixtureSha256": "73083ac879b5f8136265dcec21d768af060f6475c3ab505fa70dbb3d1c4979cd",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1929919176
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:11.017Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/banh-mi.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 429,
+      "latencyMs": 664,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_RATE_LIMITED",
+      "errorDetail": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01j28817mkeej8fyzrrpgfxw45` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5706,",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 419888411
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/banh-mi.jpg",
+      "fixtureSha256": "9906fd1b5c20fdd29e3e8945f0b4571550e1a8e88d2a80b9479bea18348acdc7",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 419888411
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:13.060Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture public/demo/images/meal.svg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 429,
+      "latencyMs": 1150,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_RATE_LIMITED",
+      "errorDetail": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01j28817mkeej8fyzrrpgfxw45` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5468,",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1134489725
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "public/demo/images/meal.svg",
+      "fixtureSha256": "439ef07defa3d831d3a5315c8a1cef3cea81114d59e87d2f54cf86706fbb7c07",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1134489725
+    },
+    {
+      "provider": "cohere",
+      "model": "command-a-plus-05-2026",
+      "imageCapable": true,
+      "officialSource": "https://docs.cohere.com/docs/command-a-plus",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:45.042Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --fixture verification/vision-quality/rice.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 4501,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Cơm tấm",
+        "Nước mắm"
+      ],
+      "providerConfidences": [
+        0.9,
+        0.8
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Cơm",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt heo quay",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Trứng chiên",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Dưa leo",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Đậu que xào",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Hành lá",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước mắm",
+            "role": "CONDIMENT"
+          }
+        ],
+        [
+          {
+            "name": "Nước mắm",
+            "role": "CONDIMENT"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/rice.jpg",
+      "fixtureSha256": "41ef63e90824f98eead4405ebc3236ab66402546b1ce671a10d7a596cf750e1c",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1106207721
+    },
+    {
+      "provider": "cohere",
+      "model": "command-a-plus-05-2026",
+      "imageCapable": true,
+      "officialSource": "https://docs.cohere.com/docs/command-a-plus",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:48.602Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --fixture verification/vision-quality/pho-bo.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2710,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 5,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún bò Huế",
+        "Rau luộc",
+        "Chanh tươi",
+        "Nước uống",
+        "Nước chấm"
+      ],
+      "providerConfidences": [
+        0.9,
+        0.8,
+        0.9,
+        0.9,
+        0.7
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt bò",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau thơm",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Hành lá",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước dùng",
+            "role": "BROTH"
+          }
+        ],
+        [
+          {
+            "name": "Rau củ luộc",
+            "role": "VEGETABLE"
+          }
+        ],
+        [],
+        [],
+        []
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/pho-bo.jpg",
+      "fixtureSha256": "5c3ccbf5905350650faa590cdf906e7ac7ddaa8c4cbfb128dc93ac6ca2a9898a",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1547488245
+    },
+    {
+      "provider": "cohere",
+      "model": "command-a-plus-05-2026",
+      "imageCapable": true,
+      "officialSource": "https://docs.cohere.com/docs/command-a-plus",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:54.083Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --fixture verification/vision-quality/soup.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 4247,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún riêu"
+      ],
+      "providerConfidences": [
+        0.8
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Cua hoặc thịt",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau nấu canh",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước riêu",
+            "role": "BROTH"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/soup.jpg",
+      "fixtureSha256": "73083ac879b5f8136265dcec21d768af060f6475c3ab505fa70dbb3d1c4979cd",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1929919176
+    },
+    {
+      "provider": "cohere",
+      "model": "command-a-plus-05-2026",
+      "imageCapable": true,
+      "officialSource": "https://docs.cohere.com/docs/command-a-plus",
+      "configured": true,
+      "timestamp": "2026-11-28T10:12:58.851Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --fixture verification/vision-quality/banh-mi.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 3401,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bánh mì"
+      ],
+      "providerConfidences": [
+        0.9
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Thịt nguội",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Dưa leo",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Hành tây",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Rau mùi",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Bánh mì",
+            "role": "STARCH"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/banh-mi.jpg",
+      "fixtureSha256": "9906fd1b5c20fdd29e3e8945f0b4571550e1a8e88d2a80b9479bea18348acdc7",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 419888411
+    },
+    {
+      "provider": "cohere",
+      "model": "command-a-plus-05-2026",
+      "imageCapable": true,
+      "officialSource": "https://docs.cohere.com/docs/command-a-plus",
+      "configured": true,
+      "timestamp": "2026-11-28T10:13:01.842Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --fixture public/demo/images/meal.svg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 1861,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bánh canh"
+      ],
+      "providerConfidences": [
+        0.6
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bánh canh",
+            "role": "STARCH"
+          },
+          {
+            "name": "Trứng",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước dùng",
+            "role": "BROTH"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "public/demo/images/meal.svg",
+      "fixtureSha256": "439ef07defa3d831d3a5315c8a1cef3cea81114d59e87d2f54cf86706fbb7c07",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1134489725
+    },
+    {
+      "provider": "morph",
+      "model": "kimi-latest",
+      "imageCapable": true,
+      "officialSource": "https://api.morphllm.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:13:18.081Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider morph --model kimi-latest --fixture verification/vision-quality/rice.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15095,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/rice.jpg",
+      "fixtureSha256": "41ef63e90824f98eead4405ebc3236ab66402546b1ce671a10d7a596cf750e1c",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1106207721
+    },
+    {
+      "provider": "morph",
+      "model": "kimi-latest",
+      "imageCapable": true,
+      "officialSource": "https://api.morphllm.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:13:34.395Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider morph --model kimi-latest --fixture verification/vision-quality/pho-bo.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15064,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/pho-bo.jpg",
+      "fixtureSha256": "5c3ccbf5905350650faa590cdf906e7ac7ddaa8c4cbfb128dc93ac6ca2a9898a",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1547488245
+    },
+    {
+      "provider": "morph",
+      "model": "kimi-latest",
+      "imageCapable": true,
+      "officialSource": "https://api.morphllm.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:13:51.393Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider morph --model kimi-latest --fixture verification/vision-quality/soup.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15060,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "verification/vision-quality/soup.jpg",
+      "fixtureSha256": "73083ac879b5f8136265dcec21d768af060f6475c3ab505fa70dbb3d1c4979cd",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1929919176
+    },
+    {
+      "provider": "morph",
+      "model": "kimi-latest",
+      "imageCapable": true,
+      "officialSource": "https://api.morphllm.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:14:00.728Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider morph --model kimi-latest --fixture verification/vision-quality/banh-mi.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 7372,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bánh mì thịt nguội"
+      ],
+      "providerConfidences": [
+        0.95
+      ],
+      "requestOptions": {},
+      "recognizedComponents": [
+        [
+          {
+            "name": "Vỏ bánh mì",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt nguội",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau ăn kèm",
+            "role": "VEGETABLE"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/banh-mi.jpg",
+      "fixtureSha256": "9906fd1b5c20fdd29e3e8945f0b4571550e1a8e88d2a80b9479bea18348acdc7",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 419888411
+    },
+    {
+      "provider": "morph",
+      "model": "kimi-latest",
+      "imageCapable": true,
+      "officialSource": "https://api.morphllm.com/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:14:16.771Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider morph --model kimi-latest --fixture public/demo/images/meal.svg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": null,
+      "latencyMs": 15082,
+      "timeout": true,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_TIMEOUT",
+      "errorDetail": null,
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {},
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "public/demo/images/meal.svg",
+      "fixtureSha256": "439ef07defa3d831d3a5315c8a1cef3cea81114d59e87d2f54cf86706fbb7c07",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1134489725
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:14:38.704Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/rice.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 4703,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 6,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Cơm",
+        "Thịt heo nướng",
+        "Trứng ốp la",
+        "Rau muống xào",
+        "Dưa leo",
+        "Canh chua"
+      ],
+      "providerConfidences": [
+        0.95,
+        0.95,
+        0.95,
+        0.9,
+        0.95,
+        0.8
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1106207721
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Cơm",
+            "role": "STARCH"
+          },
+          {
+            "name": "Hành lá",
+            "role": "TOPPING"
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/rice.jpg",
+      "fixtureSha256": "41ef63e90824f98eead4405ebc3236ab66402546b1ce671a10d7a596cf750e1c",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1106207721
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:14:46.358Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/pho-bo.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 6745,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 5,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Phở bò",
+        "Rau xào",
+        "Đồ ăn kèm",
+        "Nước chấm",
+        "Đồ uống"
+      ],
+      "providerConfidences": [
+        0.95,
+        0.9,
+        0.95,
+        0.9,
+        0.8
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1547488245
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Nước dùng",
+            "role": "BROTH"
+          },
+          {
+            "name": "Bò",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Mì",
+            "role": "STARCH"
+          }
+        ],
+        [],
+        [
+          {
+            "name": "Chanh",
+            "role": "OTHER"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Đậu mầm",
+            "role": "VEGETABLE"
+          }
+        ],
+        [],
+        []
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/pho-bo.jpg",
+      "fixtureSha256": "5c3ccbf5905350650faa590cdf906e7ac7ddaa8c4cbfb128dc93ac6ca2a9898a",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1547488245
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:16:22.657Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/soup.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 5148,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Canh rau"
+      ],
+      "providerConfidences": [
+        0.95
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1929919176
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Rau nấu canh",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Nước canh",
+            "role": "BROTH"
+          },
+          {
+            "name": "Viên thịt",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Viên bột",
+            "role": "OTHER"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/soup.jpg",
+      "fixtureSha256": "73083ac879b5f8136265dcec21d768af060f6475c3ab505fa70dbb3d1c4979cd",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1929919176
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:16:26.147Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture verification/vision-quality/banh-mi.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 2381,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bánh mì"
+      ],
+      "providerConfidences": [
+        0.95
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 419888411
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bánh mì",
+            "role": "STARCH"
+          },
+          {
+            "name": "Thịt",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau thơm",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Dưa leo",
+            "role": "VEGETABLE"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/banh-mi.jpg",
+      "fixtureSha256": "9906fd1b5c20fdd29e3e8945f0b4571550e1a8e88d2a80b9479bea18348acdc7",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 419888411
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "imageCapable": true,
+      "officialSource": "https://console.groq.com/docs/vision",
+      "configured": true,
+      "timestamp": "2026-11-28T10:16:30.581Z",
+      "environment": "local",
+      "commit": "88ae64aa53bf73d8a49a13dd287dee9c80cbe193",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider groq --model qwen/qwen3.8-27b --fixture public/demo/images/meal.svg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 429,
+      "latencyMs": 3440,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": false,
+      "candidateCount": null,
+      "errorCode": "AI_RATE_LIMITED",
+      "errorDetail": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01j28817mkeej8fyzrrpgfxw45` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6482,",
+      "finishReason": null,
+      "recognizedNames": [],
+      "providerConfidences": [],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 1134489725
+      },
+      "recognizedComponents": [],
+      "retryable": true,
+      "fixture": "public/demo/images/meal.svg",
+      "fixtureSha256": "439ef07defa3d831d3a5315c8a1cef3cea81114d59e87d2f54cf86706fbb7c07",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 1134489725
+    }
+  ]
+}

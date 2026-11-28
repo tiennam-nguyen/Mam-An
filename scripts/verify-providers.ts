@@ -62,12 +62,14 @@ const ledger = existsSync(ledgerPath)
   ? JSON.parse(readFileSync(ledgerPath, 'utf8'))
   : { results: [] };
 for (const c of selected) {
-  const key = process.env[c.key]?.trim();
+  const key = (process.env[c.key] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   const start = performance.now();
   let status: number | null = null;
   let errorCode: string | null = key ? null : 'CONFIG_MISSING';
+  let errorDetail: string | null = null;
+  let finishReason: string | null = null;
   let candidates: ReturnType<typeof parseProviderResult> | null = null;
   try {
     if (key) {
@@ -117,10 +119,16 @@ for (const c of selected) {
                     : status >= 500
                       ? 'AI_UNAVAILABLE'
                       : 'AI_UPSTREAM_ERROR';
-        await response.body?.cancel();
+        const rawText = await response.text().catch(() => '');
+        const cleaned = key ? rawText.split(key).join('[REDACTED]') : rawText;
+        errorDetail = cleaned.replace(/\s+/g, ' ').trim().slice(0, 200) || null;
       } else {
         try {
           const body = await response.json();
+          finishReason =
+            c.provider === 'gemini'
+              ? (body.candidates?.[0]?.finishReason ?? null)
+              : (body.choices?.[0]?.finish_reason ?? null);
           const envelope =
             c.provider === 'gemini'
               ? {
@@ -173,7 +181,10 @@ for (const c of selected) {
     normalizedSchemaValid: candidates !== null,
     candidateCount: candidates?.length ?? null,
     errorCode,
+    errorDetail,
+    finishReason,
     recognizedNames: candidates?.map((c) => c.rawName) ?? [],
+    providerConfidences: candidates?.map((c) => c.providerConfidence) ?? [],
     requestOptions:
       c.provider === 'gemini'
         ? geminiGenerationOptions(c.model, fixture)
