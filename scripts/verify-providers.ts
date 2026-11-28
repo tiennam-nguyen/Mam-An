@@ -4,7 +4,13 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { providerCandidates } from './providerCandidates';
-import { visionRequestOptions } from '../server/ai/visionRequestOptions';
+import {
+  buildChatVisionRequestBody,
+  buildGeminiVisionRequestBody,
+  deterministicVisionSeed,
+  geminiGenerationOptions,
+  visionRequestOptions,
+} from '../server/ai/visionRequestOptions';
 import { parseProviderResult } from '../server/ai/providerResponseSchema';
 import {
   visionPrompt,
@@ -65,7 +71,6 @@ for (const c of selected) {
   let candidates: ReturnType<typeof parseProviderResult> | null = null;
   try {
     if (key) {
-      const image = fixture.toString('base64');
       const response = await fetch(c.endpoint, {
         method: 'POST',
         signal: controller.signal,
@@ -77,43 +82,23 @@ for (const c of selected) {
         },
         body: JSON.stringify(
           c.provider === 'gemini'
-            ? {
-                contents: [
-                  {
-                    role: 'user',
-                    parts: [
-                      { text: prompt },
-                      { inline_data: { mime_type: 'image/jpeg', data: image } },
-                    ],
-                  },
-                ],
-                generationConfig: {
-                  responseMimeType: 'application/json',
-                  maxOutputTokens: 2048,
-                },
-              }
-            : {
+            ? buildGeminiVisionRequestBody({
                 model: c.model,
-                ...visionRequestOptions(c.provider, c.model),
-                messages: [
-                  {
-                    role: 'user',
-                    content: [
-                      { type: 'text', text: prompt },
-                      {
-                        type: 'image_url',
-                        image_url: { url: `data:image/jpeg;base64,${image}` },
-                      },
-                    ],
-                  },
-                ],
-                response_format: { type: 'json_object' },
-                max_tokens: 2048,
-                stream: false,
-                ...(c.provider === 'openrouter'
-                  ? { provider: { data_collection: 'deny', zdr: true } }
-                  : {}),
-              },
+                bytes: fixture,
+                mimeType: 'image/jpeg',
+                prompt,
+              })
+            : buildChatVisionRequestBody({
+                provider: c.provider,
+                model: c.model,
+                bytes: fixture,
+                mimeType: 'image/jpeg',
+                prompt,
+                privacy:
+                  c.provider === 'openrouter'
+                    ? { data_collection: 'deny', zdr: true }
+                    : null,
+              }),
         ),
       });
       status = response.status;
@@ -189,7 +174,10 @@ for (const c of selected) {
     candidateCount: candidates?.length ?? null,
     errorCode,
     recognizedNames: candidates?.map((c) => c.rawName) ?? [],
-    requestOptions: visionRequestOptions(c.provider, c.model),
+    requestOptions:
+      c.provider === 'gemini'
+        ? geminiGenerationOptions(c.model, fixture)
+        : visionRequestOptions(c.provider, c.model, fixture),
     recognizedComponents:
       candidates?.map(
         (c) =>
@@ -210,7 +198,7 @@ for (const c of selected) {
     promptSha256: createHash('sha256').update(prompt).digest('hex'),
     notes:
       'One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.',
-    seed: null,
+    seed: deterministicVisionSeed(fixture),
   };
   ledger.results.push(row);
   writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + '\n');

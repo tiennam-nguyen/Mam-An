@@ -5,14 +5,18 @@ import { visionRequestOptions } from '../server/ai/visionRequestOptions';
 
 it('bounds Command A+ reasoning without sending unsupported options to other models', () => {
   expect(visionRequestOptions('cohere', 'command-a-plus-05-2026')).toEqual({
+    temperature: 0,
     reasoning_effort: 'none',
   });
-  expect(visionRequestOptions('cohere', 'command-a-vision-07-2025')).toEqual(
-    {},
-  );
+  expect(visionRequestOptions('cohere', 'command-a-vision-07-2025')).toEqual({
+    temperature: 0,
+  });
   expect(
     visionRequestOptions('huggingface', 'Qwen/Qwen3-VL-235B-A22B-Instruct'),
-  ).toEqual({});
+  ).toEqual({
+    temperature: 0,
+    seed: 42,
+  });
 });
 
 afterEach(() => vi.unstubAllGlobals());

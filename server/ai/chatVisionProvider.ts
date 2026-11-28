@@ -4,8 +4,7 @@ import type {
   ProviderId,
 } from './visionAnalysisProvider.js';
 import { parseProviderResult } from './providerResponseSchema.js';
-import { visionPrompt, componentPrompt } from './prompt.js';
-import { visionRequestOptions } from './visionRequestOptions.js';
+import { buildChatVisionRequestBody } from './visionRequestOptions.js';
 import { ok } from '../../src/domain/common/result.js';
 import { fail } from '../../src/shared/errors/appError.js';
 import { httpProviderFailure, providerFailure } from './providerFailure.js';
@@ -31,32 +30,15 @@ export class ChatVisionProvider implements VisionAnalysisProvider {
           Authorization: 'Bearer ' + this.key,
         },
         signal,
-        body: JSON.stringify({
-          model: this.model,
-          ...visionRequestOptions(this.id, this.model),
-          messages: [
-            {
-              role: 'user',
-              content: [
-                { type: 'text', text: visionPrompt + componentPrompt },
-                {
-                  type: 'image_url',
-                  image_url: {
-                    url:
-                      'data:' +
-                      input.image.mimeType +
-                      ';base64,' +
-                      Buffer.from(input.image.bytes).toString('base64'),
-                  },
-                },
-              ],
-            },
-          ],
-          response_format: { type: 'json_object' },
-          max_tokens: 2048,
-          stream: false,
-          ...(this.privacy ? { provider: this.privacy } : {}),
-        }),
+        body: JSON.stringify(
+          buildChatVisionRequestBody({
+            provider: this.id,
+            model: this.model,
+            bytes: input.image.bytes,
+            mimeType: input.image.mimeType,
+            privacy: this.privacy,
+          }),
+        ),
       });
       if (!response.ok) {
         await response.body?.cancel();

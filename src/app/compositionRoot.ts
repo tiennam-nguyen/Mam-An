@@ -10,6 +10,10 @@ import { DexieThumbnailRepository } from '../infrastructure/persistence/dexieThu
 import { DexieDemoRepository } from '../infrastructure/persistence/dexieDemoRepository';
 import { BrowserImageProcessor } from '../infrastructure/image/imagePreprocessor';
 import { HttpAiGateway } from '../infrastructure/ai/httpAiGateway';
+import {
+  CachedAiGateway,
+  SessionVisionCache,
+} from '../infrastructure/ai/sessionVisionCache';
 import { MockLLM } from '../infrastructure/demo/mockLlm';
 import { AnalysisSessionService } from '../application/services/analysisSessionService';
 import type { AppServices } from '../application/services/appServices';
@@ -32,7 +36,7 @@ export function createServices(): AppServices {
     demo: new DexieDemoRepository(db),
     session: new AnalysisSessionService(
       catalog,
-      new HttpAiGateway(),
+      new CachedAiGateway(new HttpAiGateway(), new SessionVisionCache()),
       new MockLLM(),
       new BrowserImageProcessor(),
       meals,
