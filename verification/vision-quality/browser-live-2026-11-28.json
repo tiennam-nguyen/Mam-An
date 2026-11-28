@@ -1,0 +1,21 @@
+[
+  {
+    "timestamp": "2026-11-28T10:27:35.206Z",
+    "environment": "local-production-build",
+    "commit": "def5f5f0a05af249ee7a6454b39c0192ac680189",
+    "workingTreeModified": true,
+    "command": "node --env-file=.env.local --import tsx scripts/verify-live-path.ts nvidia verification/vision-quality/bun-thit-nuong.jpg verification/vision-quality/browser-live-2026-11-28.json",
+    "provider": "nvidia",
+    "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+    "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+    "httpStatus": 200,
+    "candidateCount": 1,
+    "errorCode": null,
+    "cacheControl": "no-store",
+    "reviewVisible": true,
+    "recognizedNames": [
+      "Bún bò xào"
+    ],
+    "notes": "Real browser native fetch → local HTTP → exported v2 function → real provider → UI. Not hosted Vercel evidence; inspect fixture/output separately for recognition quality."
+  }
+]
