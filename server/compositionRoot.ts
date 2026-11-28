@@ -7,6 +7,7 @@ import { MistralVisionProvider } from './ai/mistralVisionProvider.js';
 import { CohereVisionProvider } from './ai/cohereVisionProvider.js';
 import { GeminiVisionProvider } from './ai/geminiVisionProvider.js';
 import { HuggingFaceVisionProvider } from './ai/huggingFaceVisionProvider.js';
+import { NvidiaVisionProvider } from './ai/nvidiaVisionProvider.js';
 import {
   CapabilityRouter,
   type CapabilityPolicies,
@@ -17,6 +18,10 @@ import type { ServerConfig } from './config/serverConfig.js';
 export function createCapabilityRouter(config: ServerConfig) {
   const c = config,
     providers = {
+      nvidia: new NvidiaVisionProvider(
+        c.NVIDIA_NIM_API_KEY,
+        c.NVIDIA_VISION_MODEL,
+      ),
       huggingface: new HuggingFaceVisionProvider(
         c.HUGGINGFACEHUB_API_KEY,
         c.HUGGINGFACE_VISION_MODEL,
@@ -49,6 +54,7 @@ export function createCapabilityRouter(config: ServerConfig) {
         return {
           providerId: id,
           modelId: {
+            nvidia: c.NVIDIA_VISION_MODEL,
             huggingface: c.HUGGINGFACE_VISION_MODEL,
             groq: c.GROQ_VISION_MODEL,
             mistral: c.MISTRAL_VISION_MODEL,

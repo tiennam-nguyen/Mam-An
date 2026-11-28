@@ -3,7 +3,7 @@ import type {
   VisionAnalysisProvider,
 } from './visionAnalysisProvider.js';
 import { parseProviderResult } from './providerResponseSchema.js';
-import { visionPrompt, componentPrompt } from './prompt.js';
+import { buildGeminiVisionRequestBody } from './visionRequestOptions.js';
 import { ok } from '../../src/domain/common/result.js';
 import { httpProviderFailure, providerFailure } from './providerFailure.js';
 export class GeminiVisionProvider implements VisionAnalysisProvider {
@@ -29,26 +29,13 @@ export class GeminiVisionProvider implements VisionAnalysisProvider {
             'Content-Type': 'application/json',
             'x-goog-api-key': this.key,
           },
-          body: JSON.stringify({
-            contents: [
-              {
-                role: 'user',
-                parts: [
-                  { text: visionPrompt + componentPrompt },
-                  {
-                    inline_data: {
-                      mime_type: input.image.mimeType,
-                      data: Buffer.from(input.image.bytes).toString('base64'),
-                    },
-                  },
-                ],
-              },
-            ],
-            generationConfig: {
-              responseMimeType: 'application/json',
-              maxOutputTokens: 2048,
-            },
-          }),
+          body: JSON.stringify(
+            buildGeminiVisionRequestBody({
+              model: this.model,
+              bytes: input.image.bytes,
+              mimeType: input.image.mimeType,
+            }),
+          ),
         },
       );
       if (!response.ok) {

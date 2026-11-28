@@ -36,18 +36,21 @@ Keys belong in ignored `.env.local`, never `.env.example` or a VITE_ variable. T
 
 To enable live analysis locally, add `VITE_ENABLE_LIVE_AI=true` to `.env.local`, run `npm run dev:api` in a second terminal, and restart `npm run dev`. The app discloses transmission before sending an image. Vite preserves Host for same-origin checking.
 
-Supported providers and model defaults (access checked 2026-09-28; see [vision evaluation](verification/vision-quality/REPORT.md) for failures and limits):
+Supported providers and model defaults (access checked 2026-11-28; see [vision evaluation](verification/vision-quality/REPORT-2026-11-28.md) for benchmark results, failures and limits):
 
 | Provider | Model | Configuration |
 | --- | --- | --- |
+| NVIDIA NIM | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `NVIDIA_NIM_API_KEY`, `NVIDIA_VISION_MODEL` |
 | Groq | `qwen/qwen3.8-27b` | `GROQ_API_KEY`, `GROQ_VISION_MODEL` |
-| Mistral | `mistral-medium-2604` | `MISTRAL_API_KEY`, `MISTRAL_VISION_MODEL` |
 | Cohere | `command-a-plus-05-2026` | `COHERE_API_KEY`, `COHERE_VISION_MODEL` |
-| Hugging Face | `Qwen/Qwen3-VL-235B-A22B-Instruct` | `HUGGINGFACEHUB_API_KEY`, `HUGGINGFACE_VISION_MODEL` |
-| OpenRouter | `qwen/qwen3.8-27b:free` | `OPENROUTER_API_KEY`, `OPENROUTER_VISION_MODEL` |
+| OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | `OPENROUTER_API_KEY`, `OPENROUTER_VISION_MODEL` |
+| Mistral (override) | `mistral-medium-2604` | `MISTRAL_API_KEY`, `MISTRAL_VISION_MODEL` |
+| Hugging Face (override) | `Qwen/Qwen3-VL-235B-A22B-Instruct` | `HUGGINGFACEHUB_API_KEY`, `HUGGINGFACE_VISION_MODEL` |
 | Gemini (opt-in) | `gemini-3.8-flash` | `GEMINI_API_KEY`, `GEMINI_VISION_MODEL` |
 
-Default `AI_PROVIDER_ORDER=cohere,huggingface,groq,mistral,openrouter`; missing keys are skipped. Command A+ is preferred over smaller models; Qwen 235B is the next available option. Mistral Medium is currently quota-limited on the tested account. Existing explicit orders and model overrides remain in force: update them during an authorized deployment to adopt these defaults. Gemini uses its native API and must be explicitly added to the order; its free tier may use content to improve products. Review service retention terms before sending personal images. OpenRouter keeps `data_collection: deny` and `zdr: true` by default; failures do not loosen these settings. Free allowances can expire or throttle. The app never enables billing; usage follows the configured account plans. OpenRouter stays on an explicitly free model.
+Default `AI_PROVIDER_ORDER=nvidia,groq,cohere,openrouter`; missing keys are skipped. NVIDIA Nemotron 3.5 Super VL (`enable_thinking: false`) was fastest and most reliable across the 2026-11-28 fixtures without hitting Groq's tight 7,000 ITPM burst cap, while preserving Cohere's monthly trial quota as third failover. Mistral and Hugging Face currently return HTTP 402 (billing/credits required) on the tested no-card account and remain supported only for explicit overrides. Existing explicit orders and model overrides remain in force: update them during an authorized deployment to adopt these defaults. Gemini uses its native API and must be explicitly added to the order; its free tier may use content to improve products. Review service retention terms before sending personal images. For this prototype, OpenRouter defaults to `OPENROUTER_REQUIRE_ZDR=false` and `OPENROUTER_DENY_DATA_COLLECTION=false` (`data_collection: allow`, `zdr: false`, `reasoning: { enabled: false }` on `nvidia/nemotron-3.5-super-vl:free`) so free-tier routing stays operational as the fourth fallback; set both variables to `true` when strict zero-data-retention is required. Free allowances can expire or throttle. The app never enables billing; usage follows the configured account plans. OpenRouter stays on an explicitly free model.
+
+Vision requests apply deterministic variance-reduction controls where supported (`temperature: 0`, SHA-256-derived `seed` or Mistral `random_seed`, `enable_thinking: false` on NIM Nemotron, `reasoning: { enabled: false }` on OpenRouter Nemotron free, `reasoning_effort: 'none'` on Cohere Command A+). Responses pass through a pure domain canonicalizer (`src/domain/meal/canonicalDishResolver.ts`) for curated demo phrasings while keeping unknown dishes open-world and low-confidence matches flagged for user review. Preprocessed image hashes (`mam-an:vision:v1:<sha256>`) are memoized in browser `sessionStorage` with normalized candidates only (no raw images or errors are persisted).
 
 Provider failures, including stale models and malformed output, try the next configured provider once, within a 25-second total budget. No same-provider retry or automatic sample substitution occurs. The client has a 30-second deadline. User/input failures stop immediately. AI supplies candidate names, component roles and portion hints only; nutrition remains a deterministic local catalog calculation.
 
@@ -55,7 +58,7 @@ Provider failures, including stale models and malformed output, try the next con
 
 ```sh
 npm run discover:providers
-npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --timeout 15000
+npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --timeout 15000
 # Optional, one request per candidate; no automatic retries:
 npm run test:providers -- --all
 ```
@@ -66,9 +69,7 @@ Use `--output verification/vision-quality/your-run.json` to keep new evaluations
 
 Vercel uses `api/v2/vision/analyze-meal.ts` with `api/v1/analyze-meal.ts` retained as a compatibility shim with a [Node Web Standard handler](https://vercel.com/docs/functions/runtimes/node-js). Set `VITE_ENABLE_LIVE_AI=true` **before building**, separately for Preview and Production; set server keys and provider order for the same target, then redeploy. Server imports use emitted `.js` extensions and `api/tsconfig.json` isolates Function compiler types. `npm run preview` serves only static client files, not Functions. Deployed results and access blockers are recorded in the [test report](verification/TEST_REPORT.md).
 
-The branch Preview was verified with a real Groq request on 2026-09-20 (HTTP 200, three candidates, corrected meal persisted after reload). The operator subsequently added all provider keys to Vercel **Production**; their presence was checked without revealing values. The explicit Production/Preview order was updated to `groq,mistral,cohere,openrouter` for the next deployment. Local credentials and Vercel credentials are separate; new keys added only to Production are not automatically available in Preview. Release verification is recorded in the test report.
-
-Production was released from PR #2 and verified at merge commit `807cb39`: real Groq rate-limit → Mistral success, HTTP 200, four candidates, correction/save/reload/glucose/report flow passed. Reproduce the opt-in single-image production check with `node --import tsx scripts/verify-production.ts https://mam-an.vercel.app DEPLOYED_COMMIT`; this consumes one live analysis request and creates only disposable browser-local test data.
+Target hosted Vercel configuration uses `AI_PROVIDER_ORDER=nvidia,groq,cohere,openrouter`, `NVIDIA_VISION_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b`, `OPENROUTER_VISION_MODEL=nvidia/nemotron-3.5-super-vl:free`, `OPENROUTER_REQUIRE_ZDR=false`, and `OPENROUTER_DENY_DATA_COLLECTION=false` alongside `NVIDIA_NIM_API_KEY`, `GROQ_API_KEY`, `COHERE_API_KEY`, and `OPENROUTER_API_KEY` set for both Preview and Production. Local credentials and Vercel credentials are separate; keys/orders updated only in one target do not automatically apply to the other. Historical v0.1 release verification (PR #2 at `807cb39`, prior `groq,mistral,cohere,openrouter` order) is archived in [test report](verification/TEST_REPORT.md); reproduce the opt-in single-image v0.2 production check with `node --import tsx scripts/verify-production.ts https://mam-an.vercel.app DEPLOYED_COMMIT` (consumes one live `/api/v2/vision/analyze-meal` request and creates only disposable browser-local test data).
 
 ## Checks
 

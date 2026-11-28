@@ -1,7 +1,57 @@
 // Original IDs: verification/provider-discovery.json (2026-09-19).
 // Flagship additions: verification/vision-quality/catalogs.json (2026-09-28).
+// Refreshed candidates: verification/vision-quality/catalogs-2026-11-28.json (2026-11-28).
 // This is an opt-in evaluation list, not the production failover chain.
+const cleanEnv = (value: string | undefined) =>
+  (value ?? '').trim().replace(/^(['"])(.*)\1$/, '$2');
+
+const cloudflareAccountId = cleanEnv(process.env.CLOUDFLARE_ACCOUNT_ID);
+
 export const providerCandidates = [
+  {
+    provider: 'nvidia',
+    model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+    key: 'NVIDIA_NIM_API_KEY',
+    endpoint: 'https://integrate.api.nvidia.com/v1/chat/completions',
+    source: 'https://integrate.api.nvidia.com/v1/models',
+  },
+  {
+    provider: 'openrouter',
+    model: 'nvidia/nemotron-3.5-super-vl:free',
+    key: 'OPENROUTER_API_KEY',
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    source: 'https://openrouter.ai/api/v1/models',
+  },
+  {
+    provider: 'openrouter',
+    model: 'google/gemma-4-31b-it:free',
+    key: 'OPENROUTER_API_KEY',
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    source: 'https://openrouter.ai/api/v1/models',
+  },
+  {
+    provider: 'openrouter',
+    model: 'google/gemma-4-26b-a4b-it:free',
+    key: 'OPENROUTER_API_KEY',
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    source: 'https://openrouter.ai/api/v1/models',
+  },
+  {
+    provider: 'cloudflare',
+    model: '@cf/google/gemma-4-26b-a4b-it',
+    key: 'CLOUDFLARE_API_KEY',
+    endpoint: `https://api.cloudflare.com/client/v4/accounts/${cloudflareAccountId}/ai/v1/chat/completions`,
+    source:
+      'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/models/search',
+  },
+  {
+    provider: 'gemini',
+    model: 'gemma-4-31b-it',
+    key: 'GEMINI_API_KEY',
+    endpoint:
+      'https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent',
+    source: 'https://generativelanguage.googleapis.com/v1beta/models',
+  },
   {
     provider: 'huggingface',
     model: 'moonshotai/Kimi-K3',
@@ -78,7 +128,7 @@ export const providerCandidates = [
     provider: 'cloudflare',
     model: '@cf/meta/llama-3.2-11b-vision-instruct',
     key: 'CLOUDFLARE_API_KEY',
-    endpoint: `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID ?? ''}/ai/v1/chat/completions`,
+    endpoint: `https://api.cloudflare.com/client/v4/accounts/${cloudflareAccountId}/ai/v1/chat/completions`,
     source:
       'https://developers.cloudflare.com/workers-ai/models/llama-3.2-11b-vision-instruct/',
   },
@@ -92,13 +142,6 @@ export const providerCandidates = [
   {
     provider: 'openrouter',
     model: 'qwen/qwen3.8-27b:free',
-    key: 'OPENROUTER_API_KEY',
-    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
-    source: 'https://openrouter.ai/api/v1/models',
-  },
-  {
-    provider: 'openrouter',
-    model: 'google/gemma-4-31b-it:free',
     key: 'OPENROUTER_API_KEY',
     endpoint: 'https://openrouter.ai/api/v1/chat/completions',
     source: 'https://openrouter.ai/api/v1/models',
@@ -167,5 +210,33 @@ export const providerCandidates = [
     key: 'POLLINATIONS_API_KEY',
     endpoint: 'https://gen.pollinations.ai/v1/chat/completions',
     source: 'https://gen.pollinations.ai/text/models',
+  },
+  {
+    provider: 'glm',
+    model: 'glm-5.3-flash',
+    key: 'GLM_API_KEY',
+    endpoint: 'https://api.z.ai/api/paas/v4/chat/completions',
+    source: 'https://api.z.ai/api/paas/v4/models',
+  },
+  {
+    provider: 'ollama_cloud',
+    model: 'gemma4:31b',
+    key: 'OLLAMA_API_KEY',
+    endpoint: 'https://ollama.com/v1/chat/completions',
+    source: 'https://ollama.com/api/tags',
+  },
+  {
+    provider: 'airforce',
+    model: 'gemma-4-31b-it',
+    key: 'AIRFORCE_API_KEY',
+    endpoint: 'https://api.airforce/v1/chat/completions',
+    source: 'https://api.airforce/v1/models',
+  },
+  {
+    provider: 'morph',
+    model: 'kimi-latest',
+    key: 'MORPH_API_KEY',
+    endpoint: 'https://api.morphllm.com/v1/chat/completions',
+    source: 'https://api.morphllm.com/v1/models',
   },
 ] as const;

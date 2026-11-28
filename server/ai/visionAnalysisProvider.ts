@@ -10,7 +10,13 @@ export interface ProviderAnalysisResult {
   candidates: readonly RawAnalysisCandidate[];
 }
 export type ProviderId =
-  'groq' | 'openrouter' | 'mistral' | 'cohere' | 'gemini' | 'huggingface';
+  | 'nvidia'
+  | 'groq'
+  | 'openrouter'
+  | 'mistral'
+  | 'cohere'
+  | 'gemini'
+  | 'huggingface';
 export interface VisionAnalysisProvider {
   readonly id: ProviderId | 'mock';
   isConfigured(): boolean;

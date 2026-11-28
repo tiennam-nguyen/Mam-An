@@ -26,12 +26,14 @@ for (const file of files('dist').filter((p) => p.endsWith('.js'))) {
     'COHERE_API_KEY',
     'GEMINI_API_KEY',
     'HUGGINGFACEHUB_API_KEY',
+    'NVIDIA_NIM_API_KEY',
     'api.groq.com',
     'openrouter.ai/api',
     'api.mistral.ai',
     'api.cohere.ai',
     'generativelanguage.googleapis.com',
     'router.huggingface.co',
+    'integrate.api.nvidia.com',
   ])
     if (text.includes(name)) throw new Error('Server boundary leaked: ' + file);
 }

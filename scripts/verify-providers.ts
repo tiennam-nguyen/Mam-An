@@ -4,7 +4,13 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { providerCandidates } from './providerCandidates';
-import { visionRequestOptions } from '../server/ai/visionRequestOptions';
+import {
+  buildChatVisionRequestBody,
+  buildGeminiVisionRequestBody,
+  deterministicVisionSeed,
+  geminiGenerationOptions,
+  visionRequestOptions,
+} from '../server/ai/visionRequestOptions';
 import { parseProviderResult } from '../server/ai/providerResponseSchema';
 import {
   visionPrompt,
@@ -56,16 +62,17 @@ const ledger = existsSync(ledgerPath)
   ? JSON.parse(readFileSync(ledgerPath, 'utf8'))
   : { results: [] };
 for (const c of selected) {
-  const key = process.env[c.key]?.trim();
+  const key = (process.env[c.key] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   const start = performance.now();
   let status: number | null = null;
   let errorCode: string | null = key ? null : 'CONFIG_MISSING';
+  let errorDetail: string | null = null;
+  let finishReason: string | null = null;
   let candidates: ReturnType<typeof parseProviderResult> | null = null;
   try {
     if (key) {
-      const image = fixture.toString('base64');
       const response = await fetch(c.endpoint, {
         method: 'POST',
         signal: controller.signal,
@@ -77,43 +84,23 @@ for (const c of selected) {
         },
         body: JSON.stringify(
           c.provider === 'gemini'
-            ? {
-                contents: [
-                  {
-                    role: 'user',
-                    parts: [
-                      { text: prompt },
-                      { inline_data: { mime_type: 'image/jpeg', data: image } },
-                    ],
-                  },
-                ],
-                generationConfig: {
-                  responseMimeType: 'application/json',
-                  maxOutputTokens: 2048,
-                },
-              }
-            : {
+            ? buildGeminiVisionRequestBody({
                 model: c.model,
-                ...visionRequestOptions(c.provider, c.model),
-                messages: [
-                  {
-                    role: 'user',
-                    content: [
-                      { type: 'text', text: prompt },
-                      {
-                        type: 'image_url',
-                        image_url: { url: `data:image/jpeg;base64,${image}` },
-                      },
-                    ],
-                  },
-                ],
-                response_format: { type: 'json_object' },
-                max_tokens: 2048,
-                stream: false,
-                ...(c.provider === 'openrouter'
-                  ? { provider: { data_collection: 'deny', zdr: true } }
-                  : {}),
-              },
+                bytes: fixture,
+                mimeType: 'image/jpeg',
+                prompt,
+              })
+            : buildChatVisionRequestBody({
+                provider: c.provider,
+                model: c.model,
+                bytes: fixture,
+                mimeType: 'image/jpeg',
+                prompt,
+                privacy:
+                  c.provider === 'openrouter'
+                    ? { data_collection: 'allow', zdr: false }
+                    : null,
+              }),
         ),
       });
       status = response.status;
@@ -132,10 +119,16 @@ for (const c of selected) {
                     : status >= 500
                       ? 'AI_UNAVAILABLE'
                       : 'AI_UPSTREAM_ERROR';
-        await response.body?.cancel();
+        const rawText = await response.text().catch(() => '');
+        const cleaned = key ? rawText.split(key).join('[REDACTED]') : rawText;
+        errorDetail = cleaned.replace(/\s+/g, ' ').trim().slice(0, 200) || null;
       } else {
         try {
           const body = await response.json();
+          finishReason =
+            c.provider === 'gemini'
+              ? (body.candidates?.[0]?.finishReason ?? null)
+              : (body.choices?.[0]?.finish_reason ?? null);
           const envelope =
             c.provider === 'gemini'
               ? {
@@ -188,8 +181,14 @@ for (const c of selected) {
     normalizedSchemaValid: candidates !== null,
     candidateCount: candidates?.length ?? null,
     errorCode,
+    errorDetail,
+    finishReason,
     recognizedNames: candidates?.map((c) => c.rawName) ?? [],
-    requestOptions: visionRequestOptions(c.provider, c.model),
+    providerConfidences: candidates?.map((c) => c.providerConfidence) ?? [],
+    requestOptions:
+      c.provider === 'gemini'
+        ? geminiGenerationOptions(c.model, fixture)
+        : visionRequestOptions(c.provider, c.model, fixture),
     recognizedComponents:
       candidates?.map(
         (c) =>
@@ -210,7 +209,7 @@ for (const c of selected) {
     promptSha256: createHash('sha256').update(prompt).digest('hex'),
     notes:
       'One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.',
-    seed: null,
+    seed: deterministicVisionSeed(fixture),
   };
   ledger.results.push(row);
   writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + '\n');
