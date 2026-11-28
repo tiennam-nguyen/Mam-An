@@ -16,7 +16,11 @@ import {
   selectPortion,
 } from '../../domain/food/portionResolver';
 import { normalizeFoodName } from '../../domain/food/normalizeFoodName';
+import { resolveCanonicalDish } from '../../domain/meal/canonicalDishResolver';
 import type { FoodId } from '../../domain/common/brandedIds';
+
+export const LOW_PROVIDER_CONFIDENCE_THRESHOLD = 0.6;
+
 export function applyAnalysisResult(
   draft: MealDraft,
   result: AnalysisResult,
@@ -31,26 +35,42 @@ export function applyAnalysisResult(
     return draft;
   const entries: MealEntry[] = result.candidates.map((candidate, index) => {
     const id = draft.sessionId + ':' + index;
+    const canonical = resolveCanonicalDish(candidate.rawName);
+    const lowConfidence =
+      candidate.providerConfidence !== null &&
+      candidate.providerConfidence < LOW_PROVIDER_CONFIDENCE_THRESHOLD;
     const templates = catalog.listDishTemplates?.() ?? [];
     const exact = templates.filter((t) =>
       [t.nameVi, ...t.aliases].some(
-        (a) => normalizeFoodName(a) === normalizeFoodName(candidate.rawName),
+        (a) =>
+          normalizeFoodName(a) === normalizeFoodName(canonical.displayName) ||
+          normalizeFoodName(a) === normalizeFoodName(candidate.rawName),
       ),
     );
     const template =
       templates.find((t) => t.id === candidate.candidateDishTemplateId) ??
       (exact.length === 1 ? exact[0] : undefined);
+    const entryDisplayName = template
+      ? canonical.state === 'MATCHED'
+        ? canonical.displayName
+        : template.nameVi
+      : canonical.displayName;
     let entry: MealEntry = template
-      ? instantiateTemplate(template, id, (foodId) =>
-          catalog.getFoodById(foodId as FoodId),
-        )
+      ? {
+          ...instantiateTemplate(template, id, (foodId) =>
+            catalog.getFoodById(foodId as FoodId),
+          ),
+          displayName: entryDisplayName,
+        }
       : {
           entryId: id,
           dishTemplateId: null,
-          displayName: candidate.rawName,
+          displayName: entryDisplayName,
           userCorrected: false,
           components: [],
         };
+    const usedSingleFallback =
+      !candidate.suggestedComponents?.length && !template;
     const suggestions = candidate.suggestedComponents?.length
       ? candidate.suggestedComponents
       : template
@@ -89,7 +109,9 @@ export function applyAnalysisResult(
         {
           componentId: current?.componentId ?? id + ':component:' + i,
           foodId: food?.id ?? null,
-          displayName: food?.nameVi ?? s.rawName,
+          displayName:
+            food?.nameVi ??
+            (usedSingleFallback ? canonical.displayName : s.rawName),
           role,
           portion,
           source: 'AI',
@@ -99,7 +121,7 @@ export function applyAnalysisResult(
           kcalEstimate: null,
           nutritionState: 'UNKNOWN',
           matchState:
-            portionNeedsReview || matches.length > 1
+            portionNeedsReview || matches.length > 1 || (!!food && lowConfidence)
               ? 'AMBIGUOUS'
               : food
                 ? 'MATCHED'
