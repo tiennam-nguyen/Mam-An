@@ -140,12 +140,12 @@ try {
     page.getByRole('heading', { name: 'Bữa ăn đã lưu' }),
   ).toBeVisible();
   await page.reload();
-  await expect(page.getByText('23,2 g carb')).toBeVisible();
+  await expect(page.getByText('23,2 g carb', { exact: true })).toBeVisible();
 
   await page.getByRole('link', { name: 'Thêm số đo', exact: true }).click();
   await page.getByLabel('Giá trị', { exact: true }).fill('6.7');
   await page.getByRole('button', { name: 'Lưu số đo', exact: true }).click();
-  await expect(page.getByText('6,7 mmol/L')).toBeVisible();
+  await expect(page.getByText('6,7 mmol/L').first()).toBeVisible();
 
   await page.goto(new URL('/history', origin).href);
   await expect(
@@ -154,7 +154,7 @@ try {
 
   await page.goto(new URL('/report/weekly', origin).href);
   await expect(page.locator('.metric-grid .big-number')).toHaveText(['1', '1']);
-  await expect(page.getByText('6,7 mmol/L')).toBeVisible();
+  await expect(page.getByText('6,7 mmol/L').first()).toBeVisible();
   evidence.saveReloadGlucoseHistoryReport = 'passed';
   evidence.result = 'passed';
 } catch (error) {
