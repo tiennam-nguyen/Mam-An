@@ -33,10 +33,17 @@ export function visionRequestOptions(
         : { temperature: 0 as const };
     case 'mistral':
       return { temperature: 0 as const, random_seed: seed };
+    case 'nvidia':
+      return model === 'nvidia/nemotron-3.5-super-vl-120b-a12b'
+        ? {
+            temperature: 0 as const,
+            seed,
+            chat_template_kwargs: { enable_thinking: false },
+          }
+        : { temperature: 0 as const, seed };
     case 'groq':
     case 'openrouter':
     case 'huggingface':
-    case 'nvidia':
     case 'cloudflare':
       return { temperature: 0 as const, seed };
     default:

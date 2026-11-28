@@ -73,7 +73,11 @@ describe('visionRequestOptions and geminiGenerationOptions', () => {
         'nvidia/nemotron-3.5-super-vl-120b-a12b',
         sampleBytesA,
       ),
-    ).toEqual({ temperature: 0, seed: expectedSeed });
+    ).toEqual({
+      temperature: 0,
+      seed: expectedSeed,
+      chat_template_kwargs: { enable_thinking: false },
+    });
 
     expect(
       visionRequestOptions(

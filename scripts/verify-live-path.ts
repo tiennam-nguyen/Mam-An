@@ -10,7 +10,7 @@ import handler from '../api/v2/vision/analyze-meal';
 
 // Explicit single-provider smoke: no fallback traffic. Use an authorized fixture.
 const provider = process.argv[2] ?? 'groq';
-if (!['groq', 'mistral', 'cohere', 'gemini', 'openrouter', 'huggingface'].includes(provider)) throw new Error('Select a supported provider');
+if (!['nvidia', 'groq', 'mistral', 'cohere', 'gemini', 'openrouter', 'huggingface'].includes(provider)) throw new Error('Select a supported provider');
 const fixturePath = process.argv[3] ?? 'public/demo/images/meal.svg';
 const ledgerPath = process.argv[4] ?? 'verification/live-path.json';
 process.env.AI_PROVIDER_ORDER = provider;

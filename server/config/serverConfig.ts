@@ -29,7 +29,7 @@ const schema = z.object({
   MISTRAL_TEXT_MODEL: z.string().default(''),
   AI_PROVIDER_ORDER: z
     .string()
-    .default('cohere,huggingface,groq,mistral,openrouter')
+    .default('nvidia,groq,cohere,openrouter')
     .transform((v) => v.split(',').map((s) => s.trim()))
     .refine(
       (v) =>
@@ -37,6 +37,7 @@ const schema = z.object({
         new Set(v).size === v.length &&
         v.every((s) =>
           [
+            'nvidia',
             'groq',
             'openrouter',
             'mistral',
@@ -46,10 +47,16 @@ const schema = z.object({
           ].includes(s),
         ),
     ),
+  NVIDIA_NIM_API_KEY: z.string().default(''),
+  NVIDIA_VISION_MODEL: z
+    .string()
+    .default('nvidia/nemotron-3.5-super-vl-120b-a12b'),
   GROQ_API_KEY: z.string().default(''),
   GROQ_VISION_MODEL: z.string().default('qwen/qwen3.8-27b'),
   OPENROUTER_API_KEY: z.string().default(''),
-  OPENROUTER_VISION_MODEL: z.string().default('qwen/qwen3.8-27b:free'),
+  OPENROUTER_VISION_MODEL: z
+    .string()
+    .default('nvidia/nemotron-3.5-super-vl:free'),
   MISTRAL_API_KEY: z.string().default(''),
   MISTRAL_VISION_MODEL: z.string().default('mistral-medium-2604'),
   COHERE_API_KEY: z.string().default(''),
