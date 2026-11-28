@@ -79,8 +79,8 @@ const schema = z.object({
     .min(1000)
     .max(3000000)
     .default(3000000),
-  OPENROUTER_REQUIRE_ZDR: bool.default(true),
-  OPENROUTER_DENY_DATA_COLLECTION: bool.default(true),
+  OPENROUTER_REQUIRE_ZDR: bool.default(false),
+  OPENROUTER_DENY_DATA_COLLECTION: bool.default(false),
 });
 export type ServerConfig = z.infer<typeof schema>;
 export const readServerConfig = (environment: unknown) =>

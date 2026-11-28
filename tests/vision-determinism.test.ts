@@ -65,6 +65,18 @@ describe('visionRequestOptions and geminiGenerationOptions', () => {
         'nvidia/nemotron-3.5-super-vl:free',
         sampleBytesA,
       ),
+    ).toEqual({
+      temperature: 0,
+      seed: expectedSeed,
+      reasoning: { enabled: false },
+    });
+
+    expect(
+      visionRequestOptions(
+        'openrouter',
+        'google/gemma-4-31b-it:free',
+        sampleBytesA,
+      ),
     ).toEqual({ temperature: 0, seed: expectedSeed });
 
     expect(
@@ -168,7 +180,7 @@ describe('visionRequestOptions and geminiGenerationOptions', () => {
     await new OpenRouterVisionProvider(
       'k',
       'nvidia/nemotron-3.5-super-vl:free',
-      { denyDataCollection: true, requireZdr: true },
+      { denyDataCollection: false, requireZdr: false },
       async (_u, init) => {
         openRouterBodies.push(JSON.parse(String(init?.body)));
         return validChatResponse();
@@ -177,7 +189,8 @@ describe('visionRequestOptions and geminiGenerationOptions', () => {
     expect(openRouterBodies[0]).toMatchObject({
       temperature: 0,
       seed: expectedSeed,
-      provider: { data_collection: 'deny', zdr: true },
+      reasoning: { enabled: false },
+      provider: { data_collection: 'allow', zdr: false },
     });
 
     const unknownProviderBodies: Record<string, unknown>[] = [];

@@ -205,12 +205,13 @@ it('browser parses stable errors, malformed success, and passes abort signal', a
   ).analyzeMealImage({ image: new Blob(), locale: 'vi-VN' });
   expect(malformed.ok).toBe(false);
 });
-it('config has no keys by default and rejects privacy typo', () => {
+it('config has no keys by default, defaults OpenRouter for free routing, and rejects privacy typo', () => {
   const config = readServerConfig({});
   expect(config.success).toBe(true);
   if (config.success) {
     expect(config.data.GROQ_API_KEY).toBe('');
-    expect(config.data.OPENROUTER_REQUIRE_ZDR).toBe(true);
+    expect(config.data.OPENROUTER_REQUIRE_ZDR).toBe(false);
+    expect(config.data.OPENROUTER_DENY_DATA_COLLECTION).toBe(false);
   }
   expect(readServerConfig({ OPENROUTER_REQUIRE_ZDR: 'treu' }).success).toBe(
     false,

@@ -41,8 +41,15 @@ export function visionRequestOptions(
             chat_template_kwargs: { enable_thinking: false },
           }
         : { temperature: 0 as const, seed };
-    case 'groq':
     case 'openrouter':
+      return model === 'nvidia/nemotron-3.5-super-vl:free'
+        ? {
+            temperature: 0 as const,
+            seed,
+            reasoning: { enabled: false },
+          }
+        : { temperature: 0 as const, seed };
+    case 'groq':
     case 'huggingface':
     case 'cloudflare':
       return { temperature: 0 as const, seed };

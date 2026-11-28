@@ -2341,6 +2341,67 @@
       "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
       "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
       "seed": 1134489725
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "imageCapable": true,
+      "officialSource": "https://openrouter.ai/api/v1/models",
+      "configured": true,
+      "timestamp": "2026-11-28T10:58:38.255Z",
+      "environment": "local",
+      "commit": "59b6ef307390d82022bd576bd99b504fb587e3c4",
+      "workingTreeModified": true,
+      "command": "npm run test:providers -- --provider openrouter --model nvidia/nemotron-3.5-super-vl:free --fixture verification/vision-quality/bun-thit-nuong.jpg --timeout 15000 --output verification/vision-quality/benchmark-2026-11-28.json",
+      "httpStatus": 200,
+      "latencyMs": 3600,
+      "timeout": false,
+      "timeoutMs": 15000,
+      "normalizedSchemaValid": true,
+      "candidateCount": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "finishReason": "stop",
+      "recognizedNames": [
+        "Bún bò xào"
+      ],
+      "providerConfidences": [
+        0.85
+      ],
+      "requestOptions": {
+        "temperature": 0,
+        "seed": 263714922,
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "recognizedComponents": [
+        [
+          {
+            "name": "Bún",
+            "role": "STARCH"
+          },
+          {
+            "name": "Bò xào",
+            "role": "PROTEIN"
+          },
+          {
+            "name": "Rau sống",
+            "role": "VEGETABLE"
+          },
+          {
+            "name": "Ớt đỏ",
+            "role": "CONDIMENT"
+          }
+        ]
+      ],
+      "retryable": false,
+      "fixture": "verification/vision-quality/bun-thit-nuong.jpg",
+      "fixtureSha256": "0fb7f86a12d60b2895ec20d55b509cbd70b9a292984300d7d1fffc53328340ce",
+      "promptVersion": "meal-components-v3-vi-dishes",
+      "promptSha256": "4b4420f242e88b5cffd45b7068c65919679e02458c8209ff893f127aefb26522",
+      "notes": "One bounded request, no retries. Access/schema smoke test; recognition quality requires independent review of the fixture and output. Free account/no card per operator; billing state not independently verified.",
+      "seed": 263714922
     }
   ]
 }

@@ -203,6 +203,15 @@ it('preserves explicit deployment model/order overrides and privacy controls', (
   expect(config.success && config.data).toMatchObject({
     AI_PROVIDER_ORDER: ['groq', 'cohere'],
     COHERE_VISION_MODEL: 'command-a-vision-07-2025',
+    OPENROUTER_REQUIRE_ZDR: false,
+    OPENROUTER_DENY_DATA_COLLECTION: false,
+  });
+
+  const strict = readServerConfig({
+    OPENROUTER_REQUIRE_ZDR: 'true',
+    OPENROUTER_DENY_DATA_COLLECTION: 'true',
+  });
+  expect(strict.success && strict.data).toMatchObject({
     OPENROUTER_REQUIRE_ZDR: true,
     OPENROUTER_DENY_DATA_COLLECTION: true,
   });

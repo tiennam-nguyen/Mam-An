@@ -98,7 +98,7 @@ for (const c of selected) {
                 prompt,
                 privacy:
                   c.provider === 'openrouter'
-                    ? { data_collection: 'deny', zdr: true }
+                    ? { data_collection: 'allow', zdr: false }
                     : null,
               }),
         ),
