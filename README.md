@@ -36,18 +36,21 @@ Keys belong in ignored `.env.local`, never `.env.example` or a VITE_ variable. T
 
 To enable live analysis locally, add `VITE_ENABLE_LIVE_AI=true` to `.env.local`, run `npm run dev:api` in a second terminal, and restart `npm run dev`. The app discloses transmission before sending an image. Vite preserves Host for same-origin checking.
 
-Supported providers and model defaults (access checked 2026-09-28; see [vision evaluation](verification/vision-quality/REPORT.md) for failures and limits):
+Supported providers and model defaults (access checked 2026-11-28; see [vision evaluation](verification/vision-quality/REPORT-2026-11-28.md) for benchmark results, failures and limits):
 
 | Provider | Model | Configuration |
 | --- | --- | --- |
+| NVIDIA NIM | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `NVIDIA_NIM_API_KEY`, `NVIDIA_VISION_MODEL` |
 | Groq | `qwen/qwen3.8-27b` | `GROQ_API_KEY`, `GROQ_VISION_MODEL` |
-| Mistral | `mistral-medium-2604` | `MISTRAL_API_KEY`, `MISTRAL_VISION_MODEL` |
 | Cohere | `command-a-plus-05-2026` | `COHERE_API_KEY`, `COHERE_VISION_MODEL` |
-| Hugging Face | `Qwen/Qwen3-VL-235B-A22B-Instruct` | `HUGGINGFACEHUB_API_KEY`, `HUGGINGFACE_VISION_MODEL` |
-| OpenRouter | `qwen/qwen3.8-27b:free` | `OPENROUTER_API_KEY`, `OPENROUTER_VISION_MODEL` |
+| OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | `OPENROUTER_API_KEY`, `OPENROUTER_VISION_MODEL` |
+| Mistral (override) | `mistral-medium-2604` | `MISTRAL_API_KEY`, `MISTRAL_VISION_MODEL` |
+| Hugging Face (override) | `Qwen/Qwen3-VL-235B-A22B-Instruct` | `HUGGINGFACEHUB_API_KEY`, `HUGGINGFACE_VISION_MODEL` |
 | Gemini (opt-in) | `gemini-3.8-flash` | `GEMINI_API_KEY`, `GEMINI_VISION_MODEL` |
 
-Default `AI_PROVIDER_ORDER=cohere,huggingface,groq,mistral,openrouter`; missing keys are skipped. Command A+ is preferred over smaller models; Qwen 235B is the next available option. Mistral Medium is currently quota-limited on the tested account. Existing explicit orders and model overrides remain in force: update them during an authorized deployment to adopt these defaults. Gemini uses its native API and must be explicitly added to the order; its free tier may use content to improve products. Review service retention terms before sending personal images. OpenRouter keeps `data_collection: deny` and `zdr: true` by default; failures do not loosen these settings. Free allowances can expire or throttle. The app never enables billing; usage follows the configured account plans. OpenRouter stays on an explicitly free model.
+Default `AI_PROVIDER_ORDER=nvidia,groq,cohere,openrouter`; missing keys are skipped. NVIDIA Nemotron 3.5 Super VL (`enable_thinking: false`) was fastest and most reliable across the 2026-11-28 fixtures without hitting Groq's tight 7,000 ITPM burst cap, while preserving Cohere's monthly trial quota as third failover. Mistral and Hugging Face currently return HTTP 402 (billing/credits required) on the tested no-card account and remain supported only for explicit overrides. Existing explicit orders and model overrides remain in force: update them during an authorized deployment to adopt these defaults. Gemini uses its native API and must be explicitly added to the order; its free tier may use content to improve products. Review service retention terms before sending personal images. OpenRouter keeps `data_collection: deny` and `zdr: true` by default; failures do not loosen these settings (note that `:free` vision routes currently return 404 under strict ZDR). Free allowances can expire or throttle. The app never enables billing; usage follows the configured account plans. OpenRouter stays on an explicitly free model.
+
+Vision requests apply deterministic variance-reduction controls where supported (`temperature: 0`, SHA-256-derived `seed` or Mistral `random_seed`, `enable_thinking: false` on NIM Nemotron, `reasoning_effort: 'none'` on Cohere Command A+). Responses pass through a pure domain canonicalizer (`src/domain/meal/canonicalDishResolver.ts`) for curated demo phrasings while keeping unknown dishes open-world and low-confidence matches flagged for user review. Preprocessed image hashes (`mam-an:vision:v1:<sha256>`) are memoized in browser `sessionStorage` with normalized candidates only (no raw images or errors are persisted).
 
 Provider failures, including stale models and malformed output, try the next configured provider once, within a 25-second total budget. No same-provider retry or automatic sample substitution occurs. The client has a 30-second deadline. User/input failures stop immediately. AI supplies candidate names, component roles and portion hints only; nutrition remains a deterministic local catalog calculation.
 
@@ -55,7 +58,7 @@ Provider failures, including stale models and malformed output, try the next con
 
 ```sh
 npm run discover:providers
-npm run test:providers -- --provider cohere --model command-a-plus-05-2026 --timeout 15000
+npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --timeout 15000
 # Optional, one request per candidate; no automatic retries:
 npm run test:providers -- --all
 ```
