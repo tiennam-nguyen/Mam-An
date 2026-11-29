@@ -1,97 +1,326 @@
-# Mâm An · Prototype v0.2
+# Mâm An — Hướng Dẫn Sử Dụng Chi Tiết
 
-Vietnamese mobile-first meal journal: React/TypeScript/Vite, Dexie/IndexedDB and an optional stateless AI proxy. No account, backend database or health-history upload.
+**Mâm An** là sổ tay bữa ăn và đường huyết ưu tiên tiếng Việt: giúp bạn ghi lại món ăn, kiểm tra khẩu phần theo ý mình, đặt số đo đường huyết cạnh bữa ăn và xem tổng hợp 7 ngày — **không cần tạo tài khoản, toàn bộ nhật ký nằm riêng tư ngay trên thiết bị của bạn**.
 
-## Run
+- **Mở ứng dụng ngay trên trình duyệt:** **[https://mam-an.vercel.app](https://mam-an.vercel.app)** *(hoạt động trên cả điện thoại và máy tính)*
+- **Dùng thử 10 giây không cần ảnh thật:** Bấm **`＋ Ghi bữa`** → chọn **`Dùng bữa ăn mẫu`** (không cần mạng vẫn dùng được).
 
-Use Node 24 and npm:
-```sh
-npm ci
-npm run dev
-```
-Open the URL printed by Vite. The sample path needs no API keys:
-**Ghi bữa ăn → Dùng bữa ăn mẫu → correct food/portion → Lưu bữa ăn → Thêm số đo → Tuần của tôi → Xem báo cáo**.
+> [!IMPORTANT]
+> **Ba nguyên tắc dễ nhớ khi mới vào app:**
+> 1. **Bạn luôn quyết định cuối cùng:** AI chỉ gợi ý tên món ban đầu — bạn sửa được tên món, thành phần và khẩu phần trước khi lưu.
+> 2. **Không biết thì ghi là chưa biết:** Món nào chưa có số liệu chuẩn sẽ hiện **`Chưa có dữ liệu`** (không tự điền thành `0 g`).
+> 3. **Dữ liệu ở trên máy bạn:** Nhật ký bữa ăn và đường huyết lưu tại trình duyệt của bạn, không tải lên máy chủ tài khoản. *(Xóa dữ liệu trình duyệt sẽ làm mất nhật ký — hãy xuất PDF khi muốn giữ bản sao.)*
 
-**Dữ liệu mẫu** seeds seven days; reset replaces only sample records. For offline reload, first load a production build online and let its service worker install:
-```sh
-npm run build
-npm run preview
-```
+---
 
-## v0.2 decision workflow
+## Mục lục nhanh
 
-Review editable entries/components → **Thử phương án khác** → compare portions/removal/replacement/addition → Apply or Discard → explicitly Save. Simulation never writes history. Personal evidence and explanations remain usable offline; sample history stays separate from user history for matching.
+1. [Bản đồ tổng quan (1 phút là hiểu luồng dùng)](#1-bản-đồ-tổng-quan-1-phút-là-hiểu-luồng-dùng)
+2. [Làm quen thanh menu & giải thích các nhãn chữ hay gặp](#2-làm-quen-thanh-menu--giải-thích-các-nhãn-chữ-hay-gặp)
+3. [Hướng dẫn từng bước kèm màn hình thật](#3-hướng-dẫn-từng-bước-kèm-màn-hình-thật)
+   - [Bước 1 — Bắt đầu ghi bữa ăn](#bước-1--bắt-đầu-ghi-bữa-ăn)
+   - [Bước 2 — Xem lại, sửa món & xác nhận khẩu phần](#bước-2--xem-lại-sửa-món--xác-nhận-khẩu-phần)
+   - [Bước 3 — Thử phương án khác (so sánh trước khi lưu)](#bước-3--thử-phương-án-khác-so-sánh-trước-khi-lưu)
+   - [Bước 4 — Xem bữa đã lưu & thêm số đo đường huyết](#bước-4--xem-bữa-đã-lưu--thêm-số-đo-đường-huyết)
+   - [Bước 5 — Tra cứu Nhật ký, Tuần của tôi & In Báo cáo PDF](#bước-5--tra-cứu-nhật-ký-tuần-của-tôi--in-báo-cáo-pdf)
+   - [Bước 6 — Cài đặt tiện ích & Dữ liệu mẫu](#bước-6--cài-đặt-tiện-ích--dữ-liệu-mẫu)
+4. [Cách đọc phần "Từ các lần đã ghi" & "Giải thích từ dữ liệu"](#4-cách-đọc-phần-từ-các-lần-đã-ghi--giải-thích-từ-dữ-liệu)
+5. [Giải đáp thắc mắc thường gặp (FAQ)](#5-giải-đáp-thắc-mắc-thường-gặp-faq)
+6. [Lưu ý về quyền riêng tư & giới hạn hỗ trợ](#6-lưu-ý-về-quyền-riêng-tư--giới-hạn-hỗ-trợ)
+7. [Dành cho lập trình viên / vận hành](#7-dành-cho-lập-trình-viên--vận-hành)
 
-Routes: `/meal/new`, `/meal/review`, `/meal/simulate`, `/history`, `/meal/:mealId`, `/week`, `/report`, `/settings`. Old routes remain usable. Reports select a seven-day local period and print only on user action. Settings enable large text and supported-browser voice; transcripts require confirmation. Saved meals support favourites and reuse as new drafts.
+---
 
-Schema v2 upgrades the actual v1 wrapper transactionally, preserves old estimates and stops on malformed records without clearing data. Do not downgrade a migrated browser profile to the v1 client. See [implementation handoff](IMPLEMENTATION_STATUS.md) for verified bounds and recovery notes.
+## 1. Bản đồ tổng quan (1 phút là hiểu luồng dùng)
 
-Optional text explanations use `/api/v2/explanations/generate`. They require `VITE_ENABLE_TEXT_EXPLANATION=true`, server `AI_TEXT_ENABLED=true`, and an explicit `GROQ_TEXT_MODEL` or `MISTRAL_TEXT_MODEL`. Defaults keep text disabled. Only a minimized aggregate payload is sent after the user invokes the control; invalid/unavailable output returns to local templates. No live text provider was certified in this phase.
+Nếu lần đầu mở app thấy hơi nhiều chữ, bạn chỉ cần đi theo **một mạch 5 bước** dưới đây:
 
-Food/portion/template/knowledge authoring files are built by `npm run catalog:build` and checked reproducibly during build. Unverified household conversions remain unknown; no new nutrient values were invented. Voice uses the browser adapter; cloud speech and P2 devices are not configured.
+```mermaid
+flowchart TD
+    Start["Bấm '＋ Ghi bữa' ở góc trên"] --> Choose{"Chọn 1 trong 3 cách"}
+    Choose -->|"Có ảnh thật"| Photo["Chọn ảnh / Chụp ảnh → 'Phân tích trực tiếp'"]
+    Choose -->|"Muốn bấm thử"| Sample["'Dùng bữa ăn mẫu' (không cần mạng)"]
+    Choose -->|"Tự chọn nhanh"| Manual["'Nhập món thủ công'"]
 
-## AI configuration
+    Photo --> Review["Màn hình 'Bữa ăn theo cách của bạn'"]
+    Sample --> Review
+    Manual --> Review
 
-Keys belong in ignored `.env.local`, never `.env.example` or a VITE_ variable. The example contains empty keys and model defaults. The operator's supplied keys were moved into the ignored file before verification; they are not committed.
+    Review --> CheckNeed{"Có thẻ ghi 'Cần xem lại'?"}
+    CheckNeed -->|"Có"| Fix["Mở thẻ → Chỉnh tên / Chọn thực phẩm / Chọn khẩu phần → Bấm 'Xác nhận thành phần này'"]
+    Fix --> SaveOrSim
+    CheckNeed -->|"Không"| SaveOrSim{"Muốn so sánh đổi khẩu phần?"}
 
-To enable live analysis locally, add `VITE_ENABLE_LIVE_AI=true` to `.env.local`, run `npm run dev:api` in a second terminal, and restart `npm run dev`. The app discloses transmission before sending an image. Vite preserves Host for same-origin checking.
+    SaveOrSim -->|"Có (tùy chọn)"| Sim["'Thử phương án khác' → So sánh g carb → 'Áp dụng phương án'"]
+    Sim --> Save["Bấm 'Lưu bữa ăn'"]
+    SaveOrSim -->|"Lưu luôn"| Save
 
-Supported providers and model defaults (access checked 2026-11-28; see [vision evaluation](verification/vision-quality/REPORT-2026-11-28.md) for benchmark results, failures and limits):
-
-| Provider | Model | Configuration |
-| --- | --- | --- |
-| NVIDIA NIM | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `NVIDIA_NIM_API_KEY`, `NVIDIA_VISION_MODEL` |
-| Groq | `qwen/qwen3.8-27b` | `GROQ_API_KEY`, `GROQ_VISION_MODEL` |
-| Cohere | `command-a-plus-05-2026` | `COHERE_API_KEY`, `COHERE_VISION_MODEL` |
-| OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | `OPENROUTER_API_KEY`, `OPENROUTER_VISION_MODEL` |
-| Mistral (override) | `mistral-medium-2604` | `MISTRAL_API_KEY`, `MISTRAL_VISION_MODEL` |
-| Hugging Face (override) | `Qwen/Qwen3-VL-235B-A22B-Instruct` | `HUGGINGFACEHUB_API_KEY`, `HUGGINGFACE_VISION_MODEL` |
-| Gemini (opt-in) | `gemini-3.8-flash` | `GEMINI_API_KEY`, `GEMINI_VISION_MODEL` |
-
-Default `AI_PROVIDER_ORDER=nvidia,groq,cohere,openrouter`; missing keys are skipped. NVIDIA Nemotron 3.5 Super VL (`enable_thinking: false`) was fastest and most reliable across the 2026-11-28 fixtures without hitting Groq's tight 7,000 ITPM burst cap, while preserving Cohere's monthly trial quota as third failover. Mistral and Hugging Face currently return HTTP 402 (billing/credits required) on the tested no-card account and remain supported only for explicit overrides. Existing explicit orders and model overrides remain in force: update them during an authorized deployment to adopt these defaults. Gemini uses its native API and must be explicitly added to the order; its free tier may use content to improve products. Review service retention terms before sending personal images. For this prototype, OpenRouter defaults to `OPENROUTER_REQUIRE_ZDR=false` and `OPENROUTER_DENY_DATA_COLLECTION=false` (`data_collection: allow`, `zdr: false`, `reasoning: { enabled: false }` on `nvidia/nemotron-3.5-super-vl:free`) so free-tier routing stays operational as the fourth fallback; set both variables to `true` when strict zero-data-retention is required. Free allowances can expire or throttle. The app never enables billing; usage follows the configured account plans. OpenRouter stays on an explicitly free model.
-
-Vision requests apply deterministic variance-reduction controls where supported (`temperature: 0`, SHA-256-derived `seed` or Mistral `random_seed`, `enable_thinking: false` on NIM Nemotron, `reasoning: { enabled: false }` on OpenRouter Nemotron free, `reasoning_effort: 'none'` on Cohere Command A+). Responses pass through a pure domain canonicalizer (`src/domain/meal/canonicalDishResolver.ts`) for curated demo phrasings while keeping unknown dishes open-world and low-confidence matches flagged for user review. Preprocessed image hashes (`mam-an:vision:v1:<sha256>`) are memoized in browser `sessionStorage` with normalized candidates only (no raw images or errors are persisted).
-
-Provider failures, including stale models and malformed output, try the next configured provider once, within a 25-second total budget. No same-provider retry or automatic sample substitution occurs. The client has a 30-second deadline. User/input failures stop immediately. AI supplies candidate names, component roles and portion hints only; nutrition remains a deterministic local catalog calculation.
-
-`npm run verify:ai` checks configuration without network access. Provider discovery and bounded live tests are separate from CI:
-
-```sh
-npm run discover:providers
-npm run test:providers -- --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b --timeout 15000
-# Optional, one request per candidate; no automatic retries:
-npm run test:providers -- --all
+    Save --> Detail["Trang 'Bữa ăn đã lưu'"]
+    Detail --> Glucose["Bấm 'Thêm số đo' → Nhập mmol/L hoặc mg/dL → 'Lưu số đo'"]
+    Detail --> Journal["Xem lại ở 'Nhật ký' hoặc 'Tuần của tôi' → 'Xem báo cáo' → 'In / Lưu PDF'"]
 ```
 
-The default fixture is the bundled synthetic illustration; `--fixture PATH` selects another explicitly authorized image. The [provider matrix](verification/provider-matrix.json) records each request's timestamp, command, commit, fixture hash and outcome without raw responses or keys. See [provider strategy](verification/PROVIDER_STRATEGY.md) for access/privacy limitations. These are connectivity observations, not recognition benchmarks.
+---
 
-Use `--output verification/vision-quality/your-run.json` to keep new evaluations separate. The evaluator sends the same dish/component prompt as production and records normalized dish/component names for manual quality review. Use public or explicitly authorized fixtures; avoid persisting personal meal descriptions. `--prompt-file PATH` permits a controlled comparison with a saved prior prompt. Names and schema validity alone do not establish nutrition accuracy.
+## 2. Làm quen thanh menu & giải thích các nhãn chữ hay gặp
 
-Vercel uses `api/v2/vision/analyze-meal.ts` with `api/v1/analyze-meal.ts` retained as a compatibility shim with a [Node Web Standard handler](https://vercel.com/docs/functions/runtimes/node-js). Set `VITE_ENABLE_LIVE_AI=true` **before building**, separately for Preview and Production; set server keys and provider order for the same target, then redeploy. Server imports use emitted `.js` extensions and `api/tsconfig.json` isolates Function compiler types. `npm run preview` serves only static client files, not Functions. Deployed results and access blockers are recorded in the [test report](verification/TEST_REPORT.md).
+### Thanh điều hướng phía trên màn hình
 
-Hosted Vercel Preview and Production are live with `AI_PROVIDER_ORDER=nvidia,groq,cohere,openrouter`, `NVIDIA_VISION_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b`, `GROQ_VISION_MODEL=qwen/qwen3.8-27b`, `COHERE_VISION_MODEL=command-a-plus-05-2026`, `OPENROUTER_VISION_MODEL=nvidia/nemotron-3.5-super-vl:free`, `OPENROUTER_REQUIRE_ZDR=false`, `OPENROUTER_DENY_DATA_COLLECTION=false`, `VITE_ENABLE_LIVE_AI=true`, and the four provider keys (`NVIDIA_NIM_API_KEY`, `GROQ_API_KEY`, `COHERE_API_KEY`, `OPENROUTER_API_KEY`) configured across both Preview and Production. Live Preview smoke on `dpl_9TeqzXkBJeRh6xmVsSCaN34thpyK` (`bun-thit-nuong.jpg`) returned HTTP 200 with `provider=nvidia` in runtime logs and verified Review UI (`Bún thịt nướng`), and Production `https://mam-an.vercel.app` (`dpl_H7ajxZXn3ijRfzDnvdjwQC1jG1o5`, merge commit `09acaaf9e339802f5a37035b8c07d209681af71a`) passed `node --import tsx scripts/verify-production.ts https://mam-an.vercel.app 09acaaf9e339802f5a37035b8c07d209681af71a` with `provider=nvidia` in runtime logs; see [production release verification](verification/production-release.json). Local credentials and Vercel credentials remain separate; keys or orders updated in only one target do not automatically apply to the other. Historical v0.1 verification (PR #2 at `807cb39`, prior `groq,mistral,cohere,openrouter` order) is archived in [test report](verification/TEST_REPORT.md).
+| Nút / Mục | Mở gì? | Dùng khi nào? |
+| :--- | :--- | :--- |
+| **`＋ Ghi bữa`** | Trang bắt đầu ghi bữa mới | Mỗi khi bạn chuẩn bị ghi 1 bữa ăn (chụp ảnh, dùng mẫu hoặc tự nhập) |
+| **`Trang chủ`** | Màn hình giới thiệu & 3 bước nhanh | Khi muốn quay lại trang đầu |
+| **`Nhật ký`** | Danh sách tất cả các bữa đã lưu | Khi cần tìm lại 1 bữa cũ, lọc bữa yêu thích hoặc dùng lại bữa cũ |
+| **`Tuần của tôi`** | Tổng hợp 7 ngày gần nhất | Khi muốn xem bức tranh cả tuần và mở **Báo cáo tuần (PDF)** |
+| **`Thiết lập`** | Đơn vị đường huyết, Chữ lớn, Giọng nói | Khi mới dùng lần đầu để chọn `mmol/L` hay `mg/dL`, bật chữ to hơn |
 
-## Checks
+*(Ở cuối trang còn có link nhanh **`Dữ liệu mẫu`** để tạo 7 ngày minh họa tập bấm, và **`Nguồn tham chiếu`** để xem nguồn bảng thành phần dinh dưỡng.)*
 
-```sh
-npm run typecheck
-npm run build
-npm test
-npm run test:e2e
-npm run audit:safety
-npm run audit:secrets
-npm run catalog:check
-npm run verify:ai
-```
+### Giải mã các cụm chữ hay khiến người mới bối rối
 
-Chromium must be installed for Playwright (`npx playwright install chromium` if absent). `test:e2e` rebuilds with live UI enabled and runs on an isolated strict port; upstream HTTP is deterministic in that suite. Screenshots, PDFs and failure traces are ignored under `test-results/`. No lint framework is configured; strict TypeScript and focused tests are the current gates.
+| Bạn thấy chữ này trên app | Thực tế nghĩa là gì & bạn cần làm gì? |
+| :--- | :--- |
+| **`· Cần xem lại`** *(kèm khung vàng)* | AI vừa gợi ý món ăn hoặc bạn vừa chọn khung món mẫu nhiều thành phần nên app **nhờ bạn kiểm tra lại 1 lần** để chắc chắn không nhận nhầm. **Bắt buộc mở các thẻ có chữ này để sửa hoặc bấm `Xác nhận thành phần này`**, nếu không nút `Lưu bữa ăn` sẽ bị mờ (khóa). |
+| **`Carb chưa biết`** / **`Chưa có dữ liệu`** | **Không đồng nghĩa với 0 g carb.** Nghĩa là món tự nhập hoặc món hỗn hợp (ví dụ thịt nướng, tô phở, nước chấm ngoài quán) chưa có số liệu chuẩn đã kiểm chứng trong danh mục. Bạn **vẫn lưu bữa bình thường**, hoặc mở `Chỉnh món này` → chọn món khớp trong `Chọn thực phẩm phù hợp` nếu biết chắc thành phần. |
+| **`Tự nhập · dinh dưỡng chưa biết`** | Chế độ giữ nguyên tên món tiếng Việt bạn tự gõ mà không gán nhầm sang món khác. |
+| **`Đủ dữ liệu`** / **`Dinh dưỡng chưa đầy đủ`** | Cho biết bữa ăn này đã có số carb cho mọi thành phần hay còn thành phần đang để `Chưa biết`. |
+| **`Dữ liệu mẫu`** | Nhãn đánh dấu những bữa/số đo tạo sẵn để làm quen. App **tự tách riêng** dữ liệu mẫu khỏi dữ liệu thật của bạn khi đối chiếu. |
 
-## Data and limits
+---
 
-[Catalog notes](catalog-src/README.md) document three sourced foods, explicit reference weights and an unknown mixed dish. Unknown nutrition remains null; historical meals retain snapshots. A missing day is not zero intake.
+## 3. Hướng dẫn từng bước kèm màn hình thật
 
-Only a small local thumbnail persists. Original and analysis images are transient. Chromium tests verify thumbnail dimensions, EXIF removal for a synthetic JPEG, reload, offline demo, user-row preservation and print styling.
+### Bước 1 — Bắt đầu ghi bữa ăn
 
-All health logs remain in this browser. Clearing browser data loses them; no cloud backup exists. An available app update is offered explicitly and cannot reload an unsaved meal or glucose form. Physical camera/install/print behavior and broader food-source reuse still need target-environment checks. The app makes no diagnosis, treatment recommendation or causal meal/glucose claim.
+Bấm nút **`＋ Ghi bữa`** ở góc trên bên phải màn hình để vào trang **Hôm nay bạn ăn gì?**:
 
-[MAP.md](MAP.md) explains boundaries and decisions; [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) records evidence. Baseline specifications remain unchanged.
+<p align="center">
+  <img src="verification/v0.2/screenshots/ux-new-1366.png" width="760" alt="Màn hình Hôm nay bạn ăn gì — Chọn ảnh, Chụp ảnh, Dùng bữa ăn mẫu hoặc Nhập món thủ công" />
+</p>
+
+Bạn có **3 cách bắt đầu**:
+
+1. **Cách 1 — Chụp hoặc chọn ảnh món ăn:**
+   - Bấm **`Chọn ảnh`** (chọn từ thư viện) hoặc **`Chụp ảnh`** (mở camera trên điện thoại). Hỗ trợ `JPEG`, `PNG`, `WebP` tối đa `20 MB`.
+   - Ảnh được tự động thu nhỏ và xóa thông tin vị trí (EXIF) ngay trên máy bạn.
+   - Bấm nút xanh **`Phân tích trực tiếp`** → chờ vài giây để AI gợi ý tên món và danh sách thành phần.
+   - *Mẹo nhỏ:* Nên chụp rõ toàn cảnh mâm cơm/tô bún; cùng một ảnh đã xử lý nếu lỡ bấm lại trong cùng phiên trình duyệt sẽ trả kết quả ngay mà không gọi mạng lại.
+2. **Cách 2 — Thử ngay không cần ảnh (`KHÔNG CẦN MẠNG`):**
+   - Bấm **`Dùng bữa ăn mẫu`** để mở sẵn một bữa gồm *Cơm trắng, Trứng gà luộc, Dưa chuột* sang màn hình chỉnh sửa.
+3. **Cách 3 — Nhập món thủ công:**
+   - Bấm **`Nhập món thủ công`** để sang thẳng trang chỉnh sửa và tự chọn món trong danh mục hoặc tự gõ tên.
+   - Nếu đổi ý giữa chừng, bấm **`Hủy phiên`**.
+
+---
+
+### Bước 2 — Xem lại, sửa món & xác nhận khẩu phần
+
+Đây là màn hình quan trọng nhất — **“Bữa ăn theo cách của bạn”**:
+
+<p align="center">
+  <img src="verification/ux-correction/after/review-1366-false.png" width="760" alt="Màn hình Bữa ăn theo cách của bạn — chỉnh khẩu phần, xác nhận thành phần, tổng carb và Lưu bữa ăn" />
+</p>
+
+*(Lưu ý: Trên ảnh minh họa chụp màn hình test có nút "Diễn đạt lại bằng AI"; ở bản mặc định hiện tại phần giải thích dùng mẫu sẵn ngay trên thiết bị.)*
+
+Hãy đi theo **3 việc đơn giản từ trên xuống dưới**:
+
+#### 1) Kiểm tra các thẻ có chữ **`· Cần xem lại`** (nếu có)
+Khi dùng AI phân tích ảnh hoặc thêm món cấu trúc (`Phở`, `Cơm phần`), một số thành phần sẽ có chữ **`· Cần xem lại`** và khung thông báo vàng ở đầu trang. Khi đó nút **`Lưu bữa ăn`** đang tạm khóa.
+
+Mở thẻ thành phần đó ra, bạn làm 1 trong 3 cách:
+- **Nếu tên món & khẩu phần đúng ý rồi:** bấm nút **`Xác nhận thành phần này`**.
+- **Nếu muốn sửa tên hoặc ghép với danh mục chuẩn để tính carb:** mở **`Chỉnh món này`**:
+  - Sửa ô **`Tên thành phần`** theo cách gọi quen của bạn (ví dụ đổi thành `Thịt nạc vai nướng`).
+  - Trong ô **`Chọn thực phẩm phù hợp`**:
+    - Chọn món khớp từ danh mục **34 thực phẩm** (ví dụ `Cơm trắng`, `Trứng gà luộc`, `Dưa chuột` từ ASEANFOODS 2014 hoặc 26 thực phẩm cơ bản từ USDA SR Legacy 2018) → app tự tính **g carb**, **kcal**, kèm nguồn tham khảo (GI/GL nếu có).
+    - Hoặc để **`Tự nhập · dinh dưỡng chưa biết`** nếu món ngoài danh mục — app vẫn giữ nguyên tên bạn gõ.
+- **Nếu AI nhận nhầm thêm món thừa không có trên đĩa:** bấm **`Xóa <tên thành phần>`**.
+
+#### 2) Chỉnh khẩu phần
+Trong phần **`Khẩu phần`** của từng thành phần:
+- Bấm nhanh các nút chip: **`0,5 phần`**, **`1 phần`**, **`1,5 phần`**, **`2 phần`** (hoặc **`50 g`**, **`100 g`**, **`150 g`**, **`200 g`** nếu đang chọn đơn vị gram/ml).
+- Muốn nhập cân nặng thật hoặc đổi đơn vị (`g`, `ml`, cốc, quả…): mở **`Nhập lượng cụ thể hoặc đổi đơn vị`** → đổi **`Đơn vị khẩu phần`** rồi gõ **`Số lượng`** (`> 0` và tối đa `10.000`).
+
+#### 3) Thêm món còn thiếu & bấm **`Lưu bữa ăn`**
+- Nếu thiếu món trong bữa, mở hộp **`Thêm món`** ở dưới cùng danh sách thành phần:
+  - Chọn nhanh cấu trúc nhiều thành phần: **`＋ Phở gồm nhiều thành phần`** hoặc **`＋ Cơm phần gồm nhiều thành phần`**.
+  - Gõ từ khóa vào **`Tìm món trong danh mục`** rồi bấm chip món muốn thêm.
+  - Hoặc bấm **`＋ Món tự nhập`** để tự gõ món riêng.
+- Cần thêm/bớt thành phần trong cùng 1 món: mở **`Thêm hoặc bỏ thành phần`** → bấm **`＋ Thành phần`** hoặc **`Xóa nhóm`**, hoặc mở **`Đổi tên món`** ở đầu card.
+- Ở khung **`Ước tính bữa ăn`** *(bên phải trên máy tính / thanh dưới trên điện thoại)*:
+  - Mở **`Thêm ghi chú`** nếu muốn ghi lại hoàn cảnh bữa ăn (ví dụ *"Ăn trưa ngoài quán"*).
+  - Bấm **`Lưu bữa ăn`**. Nếu không muốn lưu nữa, bấm **`Hủy bữa chưa lưu`**.
+
+---
+
+### Bước 3 — Thử phương án khác (so sánh trước khi lưu)
+
+Trên màn hình **Xem lại** (khi không còn mục nào `Cần xem lại`), bạn có thể bấm **`Thử phương án khác`** để thử nghiệm "nếu ăn bớt cơm / đổi món / thêm rau thì carb thay đổi bao nhiêu" **mà chưa làm thay đổi nhật ký**.
+
+- Cột trái **`Bữa ban đầu`** giữ nguyên bữa đang chuẩn bị.
+- Cột phải **`Phương án đang thử`** cập nhật tức thì tổng `g carb`, `kcal` và dòng **`Chênh lệch`** (`+` hoặc `-` bao nhiêu gam carb).
+- Bạn có thể thử trên từng thành phần: bấm chip khẩu phần khác, chọn ở **`Thay thành phần`**, bấm **`Bỏ ...`**, hoặc **`Thêm thành phần`** → **`＋ Thêm vào phương án`**.
+- Sau khi thử xong:
+  - Muốn dùng phương án vừa thử: bấm **`Áp dụng phương án`** → quay về màn hình Xem lại → nhớ bấm **`Lưu bữa ăn`** để lưu thật.
+  - Chỉ xem chơi rồi thôi: bấm **`Bỏ phương án`**.
+
+<details>
+<summary>🖼️ Xem ảnh màn hình "Thử phương án khác"</summary>
+<br />
+<p align="center">
+  <img src="verification/ux-correction/after/simulation-1366-false.png" width="760" alt="Màn hình Thử phương án khác so sánh bữa ban đầu và phương án đang thử" />
+</p>
+</details>
+
+---
+
+### Bước 4 — Xem bữa đã lưu & thêm số đo đường huyết
+
+Sau khi bấm **`Lưu bữa ăn`**, bạn được đưa tới trang **`Bữa ăn đã lưu`**:
+
+- Bấm **`Dùng lại làm bữa mới`** nếu hôm sau ăn lại món quen — app mở ngay nháp mới y hệt bữa cũ để chỉnh nhanh khẩu phần rồi lưu.
+- Bấm **`Đánh dấu yêu thích`** để ghim bữa thường ăn, giúp lọc nhanh ở Nhật ký.
+- Ở mục **`Số đo liên kết`** phía dưới, bấm **`Thêm số đo`** để gắn kết quả đường huyết cho bữa này:
+  1. Nhập **`Giá trị`**:
+     - Đơn vị **`mmol/L`**: nhập từ `0,1` đến `99,9`, tối đa 1 chữ số sau dấu phẩy (ví dụ `6,7` hoặc `6.7`).
+     - Đơn vị **`mg/dL`**: nhập số nguyên từ `1` đến `999` (ví dụ `120`).
+  2. Kiểm tra **`Thời điểm đo`** (mặc định là giờ hiện tại).
+  3. Mở **`Thêm thông tin (tùy chọn)`** nếu muốn đổi bữa liên kết, chọn **`Thời điểm so với bữa`** (`Trước bữa`, `Sau bữa`, `Khác`), hoặc thêm ghi chú.
+  4. Bấm **`Lưu số đo`**.
+
+<details>
+<summary>🖼️ Xem ảnh màn hình "Bữa ăn đã lưu" và "Thêm số đo đường huyết"</summary>
+<br />
+<p align="center">
+  <img src="verification/ux-correction/after/detail-1366-false.png" width="760" alt="Màn hình Bữa ăn đã lưu với tổng carb, các nút Dùng lại làm bữa mới, Đánh dấu yêu thích và Thêm số đo" />
+</p>
+<p align="center">
+  <img src="verification/ux-correction/after/-glucose-new-1366-false.png" width="760" alt="Màn hình Thêm số đo đường huyết" />
+</p>
+</details>
+
+---
+
+### Bước 5 — Tra cứu Nhật ký, Tuần của tôi & In Báo cáo PDF
+
+#### 1) **`Nhật ký`** (`/history`)
+- Dùng ô **`Lọc nhật ký`** để xem: `Tất cả (mẫu được đánh dấu)`, `Bữa tự ghi`, `Yêu thích`, hoặc `Bữa mẫu`.
+- Gõ tên món vào **`Tìm món / thành phần`** để tìm lại bữa cũ; bấm vào từng dòng để xem chi tiết hoặc thêm số đo bổ sung.
+
+#### 2) **`Tuần của tôi`** (`/weekly`) & **`Báo cáo tuần · Mâm An`** (`/report/weekly`)
+Từ **`Tuần của tôi`**, bấm **`Xem báo cáo ↗`** để mở bản tổng hợp 7 ngày đầy đủ:
+
+<p align="center">
+  <img src="verification/ux-correction/after/report-1366-false.png" width="760" alt="Màn hình Báo cáo tuần Mâm An gồm số bữa, carb theo ngày, bảng số đo, thành phần thường ghi" />
+</p>
+
+Báo cáo gồm:
+- Chọn **`Ngày kết thúc khoảng 7 ngày`** nếu muốn xem lại các tuần trước.
+- Thẻ đếm tổng số **bữa đã ghi**, **số đo đã nhập** và tách rõ bao nhiêu **bữa mẫu / bữa tự ghi**.
+- Biểu đồ **`Carb ước tính theo ngày`** *(ngày hiện `Chưa ghi` nghĩa là không có dữ liệu nhập, không phải ăn 0 g)*.
+- Bảng **`Các số đo đã nhập`** gắn link trực tiếp tới từng bữa ăn và độ lệch phút so với giờ ăn.
+- Mục **`Thành phần thường ghi`** và **`Ghi nhận từ các bữa tương tự`**.
+- Bấm **`In / Lưu PDF`** ở góc trên bên phải để in giấy hoặc lưu thành file PDF sao lưu / trao đổi cùng bác sĩ hoặc chuyên gia dinh dưỡng.
+
+<details>
+<summary>🖼️ Xem ảnh màn hình "Nhật ký của bạn"</summary>
+<br />
+<p align="center">
+  <img src="verification/ux-correction/after/history-1366-false.png" width="760" alt="Màn hình Nhật ký của bạn với bộ lọc và tìm kiếm món" />
+</p>
+</details>
+
+---
+
+### Bước 6 — Cài đặt tiện ích & Dữ liệu mẫu
+
+Vào mục **`Thiết lập`** trên thanh menu để tùy chỉnh theo thói quen của bạn:
+- **`Đơn vị cho số đo mới`**: chọn mặc định `mmol/L` hoặc `mg/dL`. Các số đo cũ đã lưu **luôn giữ nguyên** giá trị và đơn vị lúc nhập.
+- **`Chữ lớn`**: tích chọn để phóng to toàn bộ cỡ chữ trên màn hình cho dễ đọc trên điện thoại.
+- **`Nhập bằng giọng nói`**: bật lên để hiện nút nói ở ô sửa tên thành phần, khẩu phần và ghi chú (chỉ xuất hiện nếu trình duyệt bạn đang dùng hỗ trợ; chỉ nghe khi bạn bấm **`Bắt đầu nói`**, luôn hiện **`Bản chép`** để bạn sửa lại và bấm **`Xác nhận áp dụng`** mới thay đổi dữ liệu).
+- **`Khám phá dữ liệu mẫu →`** (`/demo`):
+  - Bấm **`Tạo dữ liệu mẫu`** để thêm nhanh 7 bữa ăn + 7 số đo mẫu rải trong 7 ngày giúp xem ngay biểu đồ & báo cáo trông thế nào.
+  - Bấm **`Đặt lại dữ liệu mẫu`** nếu muốn đưa dữ liệu mẫu về ban đầu — **các bữa ăn và số đo bạn tự ghi luôn được giữ nguyên**.
+
+<details>
+<summary>🖼️ Xem ảnh màn hình "Thiết lập"</summary>
+<br />
+<p align="center">
+  <img src="verification/ux-correction/after/-settings-1366-false.png" width="760" alt="Màn hình Thiết lập chọn đơn vị đường huyết, chữ lớn và nhập giọng nói" />
+</p>
+</details>
+
+---
+
+## 4. Cách đọc phần "Từ các lần đã ghi" & "Giải thích từ dữ liệu"
+
+Ở màn hình Xem lại, Thử phương án khác, Chi tiết bữa đã lưu và Báo cáo tuần, bạn sẽ thấy hai khung hỗ trợ đọc dữ liệu cá nhân:
+
+1. **`Từ các lần đã ghi` / `Quan sát từ các bữa tương tự`**:
+   - App tự tìm trong lịch sử **cùng loại** (bữa tự ghi chỉ so với bữa tự ghi; bữa mẫu chỉ so với bữa mẫu) những bữa có món/thành phần tương đồng.
+   - Nếu có đủ số đo ở cùng nhóm thời điểm (chia theo từng mốc cách nhau 30 phút quanh giờ ăn), app hiển thị **khoảng số đo quan sát được** và **giá trị trung vị**, kèm nút **`Xem thời điểm ghi nhận`** để bạn tự mở từng bữa cũ đối chiếu.
+   - Nếu số lượng bữa còn ít hoặc giờ đo không đồng đều, app sẽ báo rõ **chưa tổng hợp thành xu hướng** thay vì suy đoán.
+2. **`Giải thích từ dữ liệu`**:
+   - Tóm tắt lại mức carb hiện tại, chênh lệch nếu đang ở chế độ *Thử phương án khác*, và mở các mục kiến thức dinh dưỡng tham khảo ngắn gọn đi kèm nguồn.
+
+---
+
+## 5. Giải đáp thắc mắc thường gặp (FAQ)
+
+<details>
+<summary><strong>1. Tại sao nút "Lưu bữa ăn" bị mờ không bấm được?</strong></summary>
+
+Có 2 nguyên nhân phổ biến:
+- Trong danh sách vẫn còn ít nhất một thành phần gắn chữ **`· Cần xem lại`**. Hãy mở thẻ đó ra, chỉnh sửa nếu cần rồi bấm **`Xác nhận thành phần này`**.
+- Bạn xóa trống tên món ăn chính hoặc tên thành phần. Hãy điền lại một tên bất kỳ (hoặc xóa thành phần thừa đó đi).
+
+</details>
+
+<details>
+<summary><strong>2. Tại sao món tôi chụp (ví dụ Phở, Bún thịt nướng) lại hiện "Chưa có dữ liệu"?</strong></summary>
+
+Để tránh bịa con số dinh dưỡng sai lệch cho các món Việt có khẩu phần và công thức thay đổi lớn theo từng quán, Mâm An **chỉ tính số carb/kcal cho 29 thực phẩm đơn đã kiểm chứng nguồn** (3 món ASEANFOODS 2014 + 26 thực phẩm USDA SR Legacy 2018).
+- Khi ăn món hỗn hợp ngoài danh mục, app giữ trung thực tên món của bạn và để **`Carb chưa biết`**.
+- Nếu bạn muốn ước tính cho phần tinh bột chính mà mình biết rõ lượng (ví dụ tự ước lượng khoảng `100 g` cơm trắng hay `1` quả trứng luộc), hãy mở **`Chỉnh món này`** → chọn món khớp ở **`Chọn thực phẩm phù hợp`**.
+
+</details>
+
+<details>
+<summary><strong>3. Dữ liệu bữa ăn và ảnh chụp của tôi có bị gửi lên mạng không?</strong></summary>
+
+- **Nhật ký bữa ăn, số đo đường huyết và ghi chú:** Lưu **100% trên trình duyệt thiết bị của bạn** (`IndexedDB`). Không có tài khoản đăng nhập hay máy chủ lưu trữ hồ sơ sức khỏe.
+- **Khi bấm `Phân tích trực tiếp`:** Chỉ có **bức ảnh đã thu nhỏ (xóa EXIF)** được gửi tới dịch vụ AI qua API proxy trung gian không lưu trạng thái để nhận diện món ăn (có thể đi qua dịch vụ dự phòng nếu dịch vụ chính bận). Ở bản prototype hiện tại, nhà cung cấp dự phòng thứ 4 (OpenRouter miễn phí) có thể áp dụng chính sách của từng nhà cung cấp với ảnh gửi lên — **tránh chụp thông tin cá nhân/nhạy cảm dính trong ảnh**.
+- Nếu bạn dùng **`Dùng bữa ăn mẫu`** hoặc **`Nhập món thủ công`**, ứng dụng **không gửi bất kỳ dữ liệu nào ra ngoài**.
+
+</details>
+
+<details>
+<summary><strong>4. Làm sao không bị mất nhật ký khi đổi máy hoặc dọn trình duyệt?</strong></summary>
+
+Hiện bản Prototype v0.2 **chưa có tính năng sao lưu/đồng bộ đám mây**. Xóa dữ liệu trang web trên trình duyệt sẽ xóa toàn bộ nhật ký. Bạn nên định kỳ vào **`Tuần của tôi`** → **`Xem báo cáo ↗`** → **`In / Lưu PDF`** để lưu lại báo cáo theo từng tuần.
+
+</details>
+
+<details>
+<summary><strong>5. Thấy thông báo "Có phiên bản mới" ở đầu trang thì bấm ngay được không?</strong></summary>
+
+Khi bạn đang chụp/chọn ảnh hoặc nhập bữa ăn/số đo chưa lưu, app sẽ **khóa nút `Tải phiên bản mới`** để tránh làm mất dữ liệu bạn đang gõ. Hãy bấm **Lưu** (hoặc **Hủy** nếu không cần nữa) rồi mới bấm **`Tải phiên bản mới`**.
+
+</details>
+
+---
+
+## 6. Lưu ý về quyền riêng tư & giới hạn hỗ trợ
+
+- Mâm An là **công cụ ghi nhận và đối chiếu cá nhân**, mọi con số carb/năng lượng/GI/GL chỉ là **ước tính tham khảo** dựa trên [ASEANFOODS 2014](https://inmu.mahidol.ac.th/aseanfoods/doc/OnlineASEAN_FCD_V1_2014.pdf) và [USDA FoodData Central SR Legacy 2018](https://fdc.nal.usda.gov/download-datasets/).
+- Ứng dụng **không** chẩn đoán bệnh, **không** đưa ra khuyến nghị điều trị, **không** tính liều insulin/thuốc và **không** kết luận quan hệ nhân quả giữa một bữa ăn với một chỉ số đường huyết.
+- Các con số dinh dưỡng không thay thế hướng dẫn của bác sĩ hoặc chuyên gia y tế.
+
+---
+
+## 7. Dành cho lập trình viên / vận hành
+
+Phần hướng dẫn cài đặt môi trường phát triển, cấu hình AI provider/API keys, Vercel deployment, test gates và kiến trúc đã được tách riêng sang:
+- **[Tài liệu kỹ thuật & vận hành (`docs/TECHNICAL.md`)](docs/TECHNICAL.md)**
+- **[Bản đồ kiến trúc (`MAP.md`)](MAP.md)** · **[Trạng thái bàn giao (`IMPLEMENTATION_STATUS.md`)](IMPLEMENTATION_STATUS.md)**
